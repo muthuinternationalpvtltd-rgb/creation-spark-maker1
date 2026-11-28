@@ -1,14 +1,5 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
+# Robots.txt for Muthu International Private Limited
+# Canonical Host: https://muthu-international-private-limited.com
 
 User-agent: *
 Allow: /

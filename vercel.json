@@ -1,4 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "tanstack-start"
+  "framework": "tanstack-start",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.muthu-international-private-limited.com"
+        }
+      ],
+      "destination": "https://muthu-international-private-limited.com/:path*",
+      "permanent": true
+    }
+  ]
 }

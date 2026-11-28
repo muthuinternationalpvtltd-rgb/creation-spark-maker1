@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Check, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CTASection, ProductCard, Reveal, ScrollMedia, SectionHeading } from "@/components/site";
 import { collections, products } from "@/lib/content";
-import { buildSeoHead } from "@/lib/seo";
+import { buildSeoHead, buildCollectionPageJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/collections/$slug")({
   loader: ({ params }) => {
@@ -27,10 +27,18 @@ export const Route = createFileRoute("/collections/$slug")({
       breadcrumbs: [
         { name: "Home", path: "/" },
         { name: "Collection", path: "/collections" },
-        ...(loaderData
-          ? [{ name: loaderData.name, path: `/collections/${loaderData.slug}` }]
-          : []),
+        ...(loaderData ? [{ name: loaderData.name, path: `/collections/${loaderData.slug}` }] : []),
       ],
+      ...(loaderData
+        ? {
+            extraJsonLd: [
+              buildCollectionPageJsonLd(
+                loaderData,
+                products.filter((p) => p.collectionSlug === loaderData.slug),
+              ),
+            ],
+          }
+        : {}),
     }),
   component: CollectionDetailPage,
 });

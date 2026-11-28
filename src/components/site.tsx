@@ -168,18 +168,18 @@ export function SiteHeader() {
   // Filtered search results
   const searchResults = searchQuery.trim()
     ? products
-      .filter((p) => {
-        const matchesQuery =
-          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.brandName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          p.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
-        const matchesBrand =
-          searchBrandFilter === "all" ||
-          p.brandId.toLowerCase() === searchBrandFilter.toLowerCase();
-        return matchesQuery && matchesBrand;
-      })
-      .slice(0, 6)
+        .filter((p) => {
+          const matchesQuery =
+            p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            p.brandName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            p.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
+          const matchesBrand =
+            searchBrandFilter === "all" ||
+            p.brandId.toLowerCase() === searchBrandFilter.toLowerCase();
+          return matchesQuery && matchesBrand;
+        })
+        .slice(0, 6)
     : [];
 
   return (
@@ -230,10 +230,7 @@ export function SiteHeader() {
               </Link>
 
               {/* Our Brands with Interactive Mega Menu */}
-              <div
-                className="group relative py-2"
-                ref={brandDropdownRef}
-              >
+              <div className="group relative py-2" ref={brandDropdownRef}>
                 <div
                   className="flex items-center gap-1 cursor-pointer select-none py-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#252525] group-hover:text-[#226192] transition-colors relative whitespace-nowrap"
                   onClick={() => setBrandDropdownOpen((v) => !v)}
@@ -242,7 +239,7 @@ export function SiteHeader() {
                     to="/brands"
                     className={cn(
                       pathname.startsWith("/brands") &&
-                      "text-[#226192] font-bold after:absolute after:-bottom-2 after:left-0 after:right-0 after:h-[2.5px] after:bg-[#EF8557]",
+                        "text-[#226192] font-bold after:absolute after:-bottom-2 after:left-0 after:right-0 after:h-[2.5px] after:bg-[#EF8557]",
                     )}
                   >
                     Our Brands
@@ -261,7 +258,7 @@ export function SiteHeader() {
                     "absolute left-1/2 -translate-x-1/2 top-full pt-1.5 z-50 transition-all duration-150",
                     brandDropdownOpen
                       ? "block opacity-100 pointer-events-auto"
-                      : "hidden group-hover:block group-hover:opacity-100 group-hover:pointer-events-auto"
+                      : "hidden group-hover:block group-hover:opacity-100 group-hover:pointer-events-auto",
                   )}
                 >
                   <div className="w-96 rounded-none border-2 border-[#226192]/30 bg-[#FFFFFF] p-4 shadow-2xl">
@@ -555,7 +552,9 @@ export function SiteHeader() {
                 activeProps={{ className: "text-[#EF8557] font-bold" }}
               >
                 <span>Our Brands</span>
-                <span className="text-[10px] text-[#EF8557] uppercase font-bold tracking-wider">4 Houses</span>
+                <span className="text-[10px] text-[#EF8557] uppercase font-bold tracking-wider">
+                  4 Houses
+                </span>
               </Link>
               <div className="pl-3 pb-2 pt-1 grid grid-cols-2 gap-1.5 border-l-2 border-[#EF8557]/40 my-1 bg-[#FFFFFF]/5">
                 {brandsList.map((brand) => (
@@ -652,9 +651,9 @@ export function SiteFooter() {
           <div className="flex items-center gap-3">
             <BookmarkCheck className="size-5 text-[#EF8557]" />
             <span>
-              <strong>Promotional Catalogue &amp; Direct Factory Enquiries:</strong> Explore sizes, colours &amp;
-              quantities with transparent MRP + GST breakdown — enquire directly via email with our
-              Tirupur factory desk!
+              <strong>Promotional Catalogue &amp; Direct Factory Enquiries:</strong> Explore sizes,
+              colours &amp; quantities with transparent MRP + GST breakdown — enquire directly via
+              email with our Tirupur factory desk!
             </span>
           </div>
           <div className="flex items-center gap-4 text-[11px] font-semibold text-[#EAE6DE]/80">
@@ -1080,7 +1079,6 @@ export function ProductCard({
               {product.discountPercent}% OFF
             </div>
           )}
-
         </div>
 
         {/* Card Content */}
@@ -1237,16 +1235,18 @@ export function SizeGuideModal({
             <button
               type="button"
               onClick={() => setUnit("inches")}
-              className={`px-3 py-1 text-xs font-bold ${unit === "inches" ? "bg-[#226192] text-[#FFFFFF]" : "bg-[#FFFFFF] text-[#226192]"
-                }`}
+              className={`px-3 py-1 text-xs font-bold ${
+                unit === "inches" ? "bg-[#226192] text-[#FFFFFF]" : "bg-[#FFFFFF] text-[#226192]"
+              }`}
             >
               Inches
             </button>
             <button
               type="button"
               onClick={() => setUnit("cm")}
-              className={`px-3 py-1 text-xs font-bold ${unit === "cm" ? "bg-[#226192] text-[#FFFFFF]" : "bg-[#FFFFFF] text-[#226192]"
-                }`}
+              className={`px-3 py-1 text-xs font-bold ${
+                unit === "cm" ? "bg-[#226192] text-[#FFFFFF]" : "bg-[#FFFFFF] text-[#226192]"
+              }`}
             >
               Centimeters
             </button>
@@ -1433,10 +1433,11 @@ function QuickViewModalInner({ product, onClose }: { product: Product; onClose: 
                         key={col}
                         type="button"
                         onClick={() => match && setSelectedVariant(match)}
-                        className={`border px-2.5 py-1 text-xs font-semibold ${selectedVariant.colour === col
-                          ? "border-[#EF8557] bg-[#FFFFFF] text-[#EF8557] ring-1 ring-[#EF8557]"
-                          : "border-[#226192]/20 bg-[#FFFFFF]/70 text-[#252525] hover:border-[#226192]"
-                          }`}
+                        className={`border px-2.5 py-1 text-xs font-semibold ${
+                          selectedVariant.colour === col
+                            ? "border-[#EF8557] bg-[#FFFFFF] text-[#EF8557] ring-1 ring-[#EF8557]"
+                            : "border-[#226192]/20 bg-[#FFFFFF]/70 text-[#252525] hover:border-[#226192]"
+                        }`}
                       >
                         {col}
                       </button>
@@ -1461,10 +1462,11 @@ function QuickViewModalInner({ product, onClose }: { product: Product; onClose: 
                         key={s}
                         type="button"
                         onClick={() => match && setSelectedVariant(match)}
-                        className={`border px-2.5 py-1 text-xs font-semibold ${selectedVariant.size === s
-                          ? "border-[#226192] bg-[#226192] text-[#FFFFFF]"
-                          : "border-[#226192]/20 bg-[#FFFFFF] text-[#226192] hover:border-[#EF8557]"
-                          }`}
+                        className={`border px-2.5 py-1 text-xs font-semibold ${
+                          selectedVariant.size === s
+                            ? "border-[#226192] bg-[#226192] text-[#FFFFFF]"
+                            : "border-[#226192]/20 bg-[#FFFFFF] text-[#226192] hover:border-[#EF8557]"
+                        }`}
                       >
                         {s}
                       </button>
@@ -1681,7 +1683,9 @@ export function InquiryForm({
           <CheckCircle2 className="size-8" />
         </div>
         <p className="label-track mt-6 text-[#EF8557]">
-          {emailSentByServer ? "Enquiry Received & Dispatched" : "Enquiry Recorded · Manual Email Fallback"}
+          {emailSentByServer
+            ? "Enquiry Received & Dispatched"
+            : "Enquiry Recorded · Manual Email Fallback"}
         </p>
         <h3 className="mt-2 font-['Space_Grotesk'] text-2xl font-bold uppercase text-[#226192] sm:text-3xl">
           Thank you.
@@ -1690,7 +1694,7 @@ export function InquiryForm({
           {emailSentByServer
             ? `Your enquiry has been received and emailed directly to our factory desk (${COMPANY_OWNER_EMAIL}). Our team from Muthu International will get in touch within 24 hours.`
             : dispatchMessage ||
-            `We recorded your enquiry, but automated server email delivery was unavailable. Please click below to send it directly to ${COMPANY_OWNER_EMAIL} via your email app.`}
+              `We recorded your enquiry, but automated server email delivery was unavailable. Please click below to send it directly to ${COMPANY_OWNER_EMAIL} via your email app.`}
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           {!emailSentByServer && (
@@ -1958,7 +1962,12 @@ export function GalleryWithLightbox({ items }: { items: GalleryItem[] }) {
 export function CorporateMarquee({ className = "" }: { className?: string }) {
   const MarqueeTag = "marquee" as unknown as React.ElementType;
   return (
-    <div className={cn("w-full bg-[#18466b] text-white py-3 border-y border-[#2d628d] overflow-hidden select-none", className)}>
+    <div
+      className={cn(
+        "w-full bg-[#18466b] text-white py-3 border-y border-[#2d628d] overflow-hidden select-none",
+        className,
+      )}
+    >
       <MarqueeTag
         behavior="scroll"
         direction="left"

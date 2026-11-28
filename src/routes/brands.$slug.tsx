@@ -15,16 +15,19 @@ import {
 import { useState } from "react";
 import { ProductCard, QuickViewModal, Reveal } from "@/components/site";
 import { brandsList, getBrandById, products, images, CartStore, type Product } from "@/lib/content";
-import { buildSeoHead, buildBrandJsonLd, buildBrandProductListJsonLd } from "@/lib/seo";
+import { buildSeoHead, buildBrandJsonLd, buildBrandCollectionJsonLd } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 
 /* ── Brand-specific SEO metadata ─────────────────────────────── */
-const brandSeo: Record<string, {
-  title: string;
-  description: string;
-  ogTitle: string;
-  keywords: string;
-}> = {
+const brandSeo: Record<
+  string,
+  {
+    title: string;
+    description: string;
+    ogTitle: string;
+    keywords: string;
+  }
+> = {
   "kids-korner": {
     title: "Kids Korner – Everyday Cotton Kidswear | Muthu International Tirupur",
     description:
@@ -68,20 +71,21 @@ export const Route = createFileRoute("/brands/$slug")({
   head: ({ loaderData, params }) => {
     const slug = loaderData?.slug ?? params.slug;
     const seo = brandSeo[slug];
-    const brandProducts = loaderData
-      ? products.filter((p) => p.brandId === loaderData.id)
-      : [];
+    const brandProducts = loaderData ? products.filter((p) => p.brandId === loaderData.id) : [];
 
     return buildSeoHead({
-      title: seo?.title ??
+      title:
+        seo?.title ??
         (loaderData
           ? `${loaderData.name} Kidswear | Muthu International Private Limited`
           : "Brand Not Found | Muthu International Private Limited"),
-      description: seo?.description ??
+      description:
+        seo?.description ??
         loaderData?.description ??
         "Explore specialized kidswear collections manufactured by Muthu International Private Limited.",
       path: `/brands/${slug}`,
-      ogTitle: seo?.ogTitle ??
+      ogTitle:
+        seo?.ogTitle ??
         (loaderData
           ? `${loaderData.name} | Muthu International Private Limited`
           : "Muthu International Brand"),
@@ -89,15 +93,13 @@ export const Route = createFileRoute("/brands/$slug")({
       breadcrumbs: [
         { name: "Home", path: "/" },
         { name: "Our Brands", path: "/brands" },
-        ...(loaderData
-          ? [{ name: loaderData.name, path: `/brands/${loaderData.slug}` }]
-          : []),
+        ...(loaderData ? [{ name: loaderData.name, path: `/brands/${loaderData.slug}` }] : []),
       ],
       extraJsonLd: loaderData
         ? [
             buildBrandJsonLd(loaderData),
             ...(brandProducts.length > 0
-              ? [buildBrandProductListJsonLd(loaderData, brandProducts)]
+              ? [buildBrandCollectionJsonLd(loaderData, brandProducts)]
               : []),
           ]
         : [],
@@ -590,7 +592,8 @@ function BrandLandingPage() {
               Explore Our Other Brands
             </h2>
             <p className="mt-2 mx-auto max-w-xl text-sm text-[#252525]/75">
-              All four brands are designed, manufactured, and dispatched from Muthu International's integrated facilities in Tirupur, Tamil Nadu.
+              All four brands are designed, manufactured, and dispatched from Muthu International's
+              integrated facilities in Tirupur, Tamil Nadu.
             </p>
           </div>
 

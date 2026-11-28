@@ -16,19 +16,14 @@ import {
   Compass,
 } from "lucide-react";
 import { useState } from "react";
-import {
-  images,
-  products,
-  brandsList,
-  WishlistStore,
-  type Product,
-} from "@/lib/content";
-import { buildSeoHead, buildOrganizationJsonLd } from "@/lib/seo";
+import { images, products, brandsList, WishlistStore, type Product } from "@/lib/content";
+import { buildSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () =>
     buildSeoHead({
-      title: "Muthu International Private Limited | Kids Korner, X-Zone, H&D Club & Boy Munna Kidswear Manufacturer",
+      title:
+        "Muthu International Private Limited | Kids Korner, X-Zone, H&D Club & Boy Munna Kidswear Manufacturer",
       description:
         "Muthu International Private Limited is a Tirupur-based kidswear manufacturer since 2000, producing four brands: Kids Korner, X-Zone, H&D Club, and Boy Munna. Bio-washed combed cotton children's clothing for retail and wholesale partners across India.",
       path: "/",
@@ -36,7 +31,6 @@ export const Route = createFileRoute("/")({
       ogDescription:
         "Four specialized kidswear brands — Kids Korner everyday wear, X-Zone athleisure, H&D Club boutique, and Boy Munna character clothing — backed by in-house design and two manufacturing facilities in Tirupur since 2000.",
       ogType: "website",
-      extraJsonLd: [buildOrganizationJsonLd()],
     }),
   component: HomePage,
 });
@@ -101,7 +95,8 @@ export function HomePage() {
   const [lookbookSize, setLookbookSize] = useState<string>("4-5Y");
 
   const selectedTop = (topOptions.find((t) => t.id === selectedTopId) || topOptions[0])!;
-  const selectedBottom = (bottomOptions.find((b) => b.id === selectedBottomId) || bottomOptions[0])!;
+  const selectedBottom = (bottomOptions.find((b) => b.id === selectedBottomId) ||
+    bottomOptions[0])!;
   const lookbookTotal = selectedTop.price + selectedBottom.price;
 
   return (

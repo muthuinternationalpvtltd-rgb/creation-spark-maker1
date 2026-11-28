@@ -55,15 +55,13 @@ export const Route = createFileRoute("/products/$slug")({
       path: `/products/${loaderData?.slug ?? params.slug}`,
       ogTitle: loaderData?.name ?? "Muthu International Product",
       ogType: "product",
-      ogImage: loaderData?.image,
+      ...(loaderData?.image ? { ogImage: loaderData.image } : {}),
       breadcrumbs: [
         { name: "Home", path: "/" },
         { name: "Products", path: "/products" },
-        ...(loaderData
-          ? [{ name: loaderData.name, path: `/products/${loaderData.slug}` }]
-          : []),
+        ...(loaderData ? [{ name: loaderData.name, path: `/products/${loaderData.slug}` }] : []),
       ],
-      extraJsonLd: loaderData ? [buildProductJsonLd(loaderData)] : undefined,
+      ...(loaderData ? { extraJsonLd: [buildProductJsonLd(loaderData)] } : {}),
     }),
   component: ProductDetailPage,
 });
@@ -297,7 +295,11 @@ function ProductDetailPage() {
                     }`}
                   >
                     <div className="aspect-square bg-[#EAE6DE]">
-                      <img src={img} className="size-full object-cover" alt="" />
+                      <img
+                        src={img}
+                        className="size-full object-cover"
+                        alt={`${p.name} - view ${i + 1}`}
+                      />
                     </div>
                   </button>
                 ))}
@@ -465,7 +467,9 @@ function ProductDetailPage() {
                       </span>
                     </div>
                     <p className="text-xs text-[#252525]/80 leading-relaxed">
-                      Manufactured by Muthu International Private Limited (Est. 2000). Contact our Tirupur operations desk directly for fabric specifications, custom production runs, and wholesale orders.
+                      Manufactured by Muthu International Private Limited (Est. 2000). Contact our
+                      Tirupur operations desk directly for fabric specifications, custom production
+                      runs, and wholesale orders.
                     </p>
                   </div>
 

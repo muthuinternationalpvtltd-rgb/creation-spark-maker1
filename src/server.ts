@@ -47,8 +47,16 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
-    const pathname = new URL(request.url).pathname;
-    if (pathname === "/sitemap.xml") {
+    const url = new URL(request.url);
+
+    // Enforce single canonical production hostname (www -> non-www 301 permanent redirect)
+    if (url.hostname === "www.muthu-international-private-limited.com") {
+      url.hostname = "muthu-international-private-limited.com";
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
+
+    if (url.pathname === "/sitemap.xml") {
       return new Response(buildSitemapXml(), {
         status: 200,
         headers: {
