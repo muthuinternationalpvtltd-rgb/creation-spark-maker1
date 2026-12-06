@@ -12,7 +12,7 @@ import {
   Layers,
 } from "lucide-react";
 import { useState } from "react";
-import { InquiryForm, Reveal } from "@/components/site";
+import { InquiryForm, PageHero, Reveal } from "@/components/site";
 import { images } from "@/lib/content";
 import { buildSeoHead } from "@/lib/seo";
 
@@ -68,27 +68,15 @@ function RequestQuotePage() {
 
   return (
     <div className="bg-[#EAE6DE] text-[#252525]">
-      {/* ═══ SIGNATURE WARM IVORY & DEEP BLUE RFQ HEADER ═══ */}
-      <section className="relative overflow-hidden border-b border-[#226192]/20 bg-[#EAE6DE] pt-28 pb-16 sm:pt-36 sm:pb-20">
-        <div className="page-shell">
-          <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#226192]/25 bg-[#FFFFFF] px-4 py-1.5 text-xs font-bold tracking-widest text-[#226192] uppercase shadow-sm">
-              <span className="size-2 rounded-full bg-[#EF8557]" />
-              <span>B2B Procurement Desk</span>
-            </div>
-            <h1 className="mt-4 font-['Space_Grotesk'] text-4xl font-extrabold uppercase leading-tight tracking-tight text-[#226192] sm:text-6xl">
-              Request Your
-              <br />
-              <span className="text-[#EF8557]">Manufacturing Quote.</span>
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#252525]/85 sm:text-lg">
-              Partner directly with our Tirupur manufacturing facility. Share your garment
-              specifications, tech packs, or volume requirements for a detailed line-item cost
-              proposal within 24 hours.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="B2B Procurement Desk"
+        title="Request Your"
+        accentTitle="Manufacturing Quote."
+        text="Partner directly with our Tirupur manufacturing facility. Share your garment specifications, tech packs, or volume requirements for a detailed cost proposal within 24 hours."
+        image={images.pageQuality}
+        imageAlt="Muthu International kidswear production and sampling"
+        secondaryAction={{ label: "Browse Product Catalogue", to: "/products" }}
+      />
 
       {/* Main RFQ Workspace */}
       <section className="py-16 sm:py-24">
@@ -97,11 +85,11 @@ function RequestQuotePage() {
             {/* Left Guidance & Value Proposition */}
             <aside className="space-y-8 lg:col-span-5">
               {/* Interactive Scope Helper */}
-              <div className="rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
+              <div className="rounded-2xl border border-[#226192]/20 bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#EF8557]">
                   Step 1: Select Scope
                 </span>
-                <h3 className="mt-2 font-['Space_Grotesk'] text-xl font-bold text-[#0F172A]">
+                <h3 className="mt-2 text-xl font-bold text-[#226192]">
                   Primary Product Category
                 </h3>
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -110,10 +98,10 @@ function RequestQuotePage() {
                       key={cat}
                       type="button"
                       onClick={() => setSelectedCategory(cat)}
-                      className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
+                      className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all duration-200 ${
                         selectedCategory === cat
                           ? "bg-[#226192] text-[#FFFFFF] shadow-sm"
-                          : "border border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B] hover:text-[#0F172A]"
+                          : "border border-[#226192]/20 bg-[#EAE6DE]/40 text-[#252525] hover:border-[#226192]"
                       }`}
                     >
                       {cat}
@@ -121,7 +109,7 @@ function RequestQuotePage() {
                   ))}
                 </div>
 
-                <h3 className="mt-6 font-['Space_Grotesk'] text-xl font-bold text-[#0F172A]">
+                <h3 className="mt-6 text-xl font-bold text-[#226192]">
                   Estimated Order Volume
                 </h3>
                 <div className="mt-4 space-y-3">
@@ -130,21 +118,21 @@ function RequestQuotePage() {
                       key={t.tier}
                       type="button"
                       onClick={() => setSelectedTier(t.tier)}
-                      className={`w-full rounded-xl border p-3.5 text-left transition-all ${
+                      className={`w-full rounded-xl border p-3.5 text-left transition-all duration-200 ${
                         selectedTier === t.tier
                           ? "border-[#226192] bg-[#226192]/5 ring-1 ring-[#226192]"
-                          : "border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#94A3B8]"
+                          : "border-[#226192]/20 bg-[#FFFFFF] hover:border-[#EF8557]"
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <strong className="text-xs font-bold text-[#0F172A]">{t.tier}</strong>
+                        <strong className="text-xs font-bold text-[#226192]">{t.tier}</strong>
                         <span className="font-mono text-xs font-bold text-[#226192]">
                           {t.range}
                         </span>
                       </div>
-                      <div className="mt-1 flex items-center justify-between text-[11px] text-[#64748B]">
+                      <div className="mt-1 flex items-center justify-between text-[11px] text-[#252525]/70">
                         <span>Turnaround: {t.turnaround}</span>
-                        <span className="text-[#EF8557]">{t.note}</span>
+                        <span className="text-[#EF8557] font-semibold">{t.note}</span>
                       </div>
                     </button>
                   ))}
@@ -152,23 +140,23 @@ function RequestQuotePage() {
               </div>
 
               {/* Response SLA & Trust Badges */}
-              <div className="rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm">
+              <div className="rounded-2xl border border-[#226192]/20 bg-[#FFFFFF] p-6 shadow-sm">
                 <div className="flex items-center gap-3">
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#226192]/10 text-[#226192]">
                     <Clock className="size-5" />
                   </div>
                   <div>
-                    <strong className="block text-sm font-bold text-[#0F172A]">
+                    <strong className="block text-base font-bold text-[#226192]">
                       24-Hour Quote SLA
                     </strong>
-                    <span className="text-xs text-[#64748B]">Guaranteed business day response</span>
+                    <span className="text-sm text-[#252525]/75">Guaranteed business day response</span>
                   </div>
                 </div>
 
-                <div className="mt-6 space-y-3 border-t border-[#E2E8F0] pt-4 text-xs text-[#475569]">
+                <div className="mt-6 space-y-3 border-t border-[#226192]/15 pt-4 text-sm text-[#252525]/85">
                   <div className="flex items-center gap-2">
                     <Check className="size-4 text-[#EF8557]" />
-                    <span>Line-item fabric, knitting, dye & CMT breakdown</span>
+                    <span>Line-item fabric, knitting, dye &amp; CMT breakdown</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="size-4 text-[#EF8557]" />
@@ -176,24 +164,24 @@ function RequestQuotePage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="size-4 text-[#EF8557]" />
-                    <span>Doorstep sample dispatch across India & globally</span>
+                    <span>Sample dispatch across India &amp; globally</span>
                   </div>
                 </div>
 
-                <div className="mt-6 rounded-xl bg-[#F8FAFC] p-4 border border-[#E2E8F0]">
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">
+                <div className="mt-6 rounded-xl bg-[#EAE6DE]/50 p-4 border border-[#226192]/15">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-[#EF8557]">
                     Direct Desk
                   </span>
-                  <div className="mt-1 font-mono text-xs font-semibold text-[#0F172A] break-all">
+                  <div className="mt-1 font-mono text-xs font-semibold text-[#226192] break-all">
                     MUTHUINTERNATIONALPVTLTD@GMAIL.COM
                   </div>
-                  <div className="text-[11px] font-mono text-[#475569] mt-0.5">
+                  <div className="text-[11px] font-mono text-[#252525]/80 mt-0.5">
                     cottoncastlesuresh@gmail.com
                   </div>
-                  <div className="text-xs text-[#64748B] mt-1">
+                  <div className="text-xs text-[#252525]/75 mt-1">
                     +91 97878 06802 / +91 94432 38068 (Ph: 0421-4248068)
                   </div>
-                  <div className="text-[11px] text-[#64748B] mt-1">
+                  <div className="text-[11px] text-[#252525]/75 mt-1">
                     14/2, Asher Nagar, North 1st Street, Avinashi Road, Tirupur - 641603
                   </div>
                 </div>
@@ -202,15 +190,15 @@ function RequestQuotePage() {
 
             {/* Right RFQ Form Submission */}
             <div className="lg:col-span-7">
-              <Reveal className="rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-8 shadow-lg sm:p-10">
-                <div className="border-b border-[#E2E8F0] pb-6">
+              <Reveal className="rounded-2xl border border-[#226192]/25 bg-[#FFFFFF] p-8 shadow-lg sm:p-10">
+                <div className="border-b border-[#226192]/15 pb-6">
                   <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#EF8557]">
                     Step 2: Submit Details
                   </span>
-                  <h2 className="mt-2 font-['Space_Grotesk'] text-2xl font-bold text-[#0F172A]">
+                  <h2 className="mt-2 text-2xl font-bold text-[#226192]">
                     Garment Project Specifications
                   </h2>
-                  <p className="mt-1 text-xs text-[#64748B]">
+                  <p className="mt-1 text-xs text-[#252525]/75">
                     Selected Category:{" "}
                     <strong className="text-[#226192]">{selectedCategory}</strong> • Volume:{" "}
                     <strong className="text-[#226192]">{selectedTier}</strong>

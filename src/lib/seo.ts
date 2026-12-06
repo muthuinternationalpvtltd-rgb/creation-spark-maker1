@@ -177,7 +177,7 @@ export function buildCollectionPageJsonLd(
 
 /**
  * Generates authoritative Schema.org Product structured data for individual product pages.
- * Supports Google Product Snippets with exact visible prices, ratings, availability, and SKUs.
+ * Reflects the B2B manufacturing specification data displayed on the page without retail ratings or online offers.
  */
 export function buildProductJsonLd(product: Product) {
   const imagesList = Array.from(
@@ -200,6 +200,7 @@ export function buildProductJsonLd(product: Product) {
     sku: product.sku || product.slug,
     mpn: product.sku || product.slug,
     category: product.category,
+    material: product.fabric,
     brand: {
       "@type": "Brand",
       "@id": `${getCanonicalUrl(`/brands/${product.brandId}`)}#brand`,
@@ -211,32 +212,6 @@ export function buildProductJsonLd(product: Product) {
       name: COMPANY_NAME,
       url: `${SITE_URL}/`,
     },
-    offers: {
-      "@type": "Offer",
-      "@id": `${canonicalProductUrl}#offer`,
-      url: canonicalProductUrl,
-      priceCurrency: "INR",
-      price: product.price,
-      availability: "https://schema.org/InStock",
-      itemCondition: "https://schema.org/NewCondition",
-      priceValidUntil: "2027-12-31",
-      seller: {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: COMPANY_NAME,
-      },
-    },
-    ...(product.rating && product.reviewCount
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: product.rating,
-            reviewCount: product.reviewCount,
-            bestRating: "5",
-            worstRating: "1",
-          },
-        }
-      : {}),
   };
 }
 

@@ -295,7 +295,7 @@ function AdminDashboardPage() {
             Security Gate · Owner Administration
           </span>
 
-          <h2 className="mt-2 font-['Space_Grotesk'] text-2xl font-bold uppercase text-[#226192]">
+          <h2 className="mt-2 text-2xl font-bold uppercase text-[#226192]">
             Muthu International
           </h2>
           <p className="mt-2 text-xs text-[#252525]/75 leading-relaxed">
@@ -353,7 +353,7 @@ function AdminDashboardPage() {
                 Notifications Inbox: {COMPANY_OWNER_EMAIL}
               </span>
             </div>
-            <h1 className="mt-1 font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#252525]">
+            <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-[#252525]">
               Muthu International — Enterprise Stock &amp; Operations Desk
             </h1>
           </div>
@@ -461,7 +461,7 @@ function AdminDashboardPage() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#EF8557]">
                   Total Reserved Booking Value
                 </span>
-                <p className="font-['Space_Grotesk'] text-3xl font-extrabold text-[#226192] mt-1">
+                <p className="text-3xl font-extrabold text-[#226192] mt-1">
                   ₹{totalRevenue.toLocaleString("en-IN")}
                 </p>
                 <span className="text-[11px] text-emerald-700 font-semibold mt-1 block">
@@ -473,7 +473,7 @@ function AdminDashboardPage() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#EF8557]">
                   Active Stock Bookings
                 </span>
-                <p className="font-['Space_Grotesk'] text-3xl font-extrabold text-[#226192] mt-1">
+                <p className="text-3xl font-extrabold text-[#226192] mt-1">
                   {totalOrdersCount}
                 </p>
                 <span className="text-[11px] text-[#252525]/70 mt-1 block">
@@ -485,7 +485,7 @@ function AdminDashboardPage() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#EF8557]">
                   Inventory Health
                 </span>
-                <p className="font-['Space_Grotesk'] text-3xl font-extrabold text-[#226192] mt-1">
+                <p className="text-3xl font-extrabold text-[#226192] mt-1">
                   {totalVariantsCount} SKUs
                 </p>
                 <span className="text-[11px] text-amber-600 font-bold mt-1 block">
@@ -497,7 +497,7 @@ function AdminDashboardPage() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#EF8557]">
                   Wholesale B2B Inquiries
                 </span>
-                <p className="font-['Space_Grotesk'] text-3xl font-extrabold text-[#226192] mt-1">
+                <p className="text-3xl font-extrabold text-[#226192] mt-1">
                   {wholesaleLeads.length} Leads
                 </p>
                 <span className="text-[11px] text-emerald-700 font-semibold mt-1 block">
@@ -508,7 +508,7 @@ function AdminDashboardPage() {
 
             {/* Brand-Wise Sales Performance */}
             <div className="border border-[#226192]/20 bg-[#FFFFFF] p-6 shadow-sm">
-              <h3 className="font-['Space_Grotesk'] text-lg font-bold uppercase text-[#226192] border-b border-[#226192]/10 pb-3">
+              <h3 className="text-lg font-bold uppercase text-[#226192] border-b border-[#226192]/10 pb-3">
                 Brand-Wise Product & Sales Distribution
               </h3>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -519,7 +519,7 @@ function AdminDashboardPage() {
                       <span className="rounded-none bg-[#226192] text-[#FFFFFF] px-2 py-0.5 text-[9px] font-bold uppercase">
                         {b.badge}
                       </span>
-                      <h4 className="font-['Space_Grotesk'] text-base font-bold text-[#226192] mt-2">
+                      <h4 className="text-base font-bold text-[#226192] mt-2">
                         {b.name}
                       </h4>
                       <p className="text-xs text-[#252525]/75 mt-0.5 line-clamp-1">{b.tagline}</p>
@@ -543,7 +543,7 @@ function AdminDashboardPage() {
                 <div className="flex items-center gap-2.5">
                   <Mail className="size-5 text-[#EF8557]" />
                   <div>
-                    <h3 className="font-['Space_Grotesk'] text-lg font-bold uppercase text-[#226192]">
+                    <h3 className="text-lg font-bold uppercase text-[#226192]">
                       Automated Owner Email Notifications ({COMPANY_OWNER_EMAIL})
                     </h3>
                     <p className="text-xs text-[#252525]/70">
@@ -730,7 +730,7 @@ function AdminDashboardPage() {
             {editingOrderId && (
               <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#252525]/75 p-4 backdrop-blur-sm">
                 <div className="w-full max-w-md border border-[#226192] bg-[#EAE6DE] p-6 shadow-2xl space-y-4">
-                  <h3 className="font-['Space_Grotesk'] text-lg font-bold uppercase text-[#226192] border-b border-[#226192]/20 pb-2">
+                  <h3 className="text-lg font-bold uppercase text-[#226192] border-b border-[#226192]/20 pb-2">
                     Update Stock Reservation Status
                   </h3>
 
@@ -807,7 +807,7 @@ function AdminDashboardPage() {
           <div className="space-y-6">
             <div className="flex items-center justify-between border-b border-[#226192]/10 pb-4">
               <div>
-                <h3 className="font-['Space_Grotesk'] text-lg font-bold uppercase text-[#226192]">
+                <h3 className="text-lg font-bold uppercase text-[#226192]">
                   SKU & Variant Level Stock Controller
                 </h3>
                 <p className="text-xs text-[#252525]/75">
@@ -909,7 +909,7 @@ function AdminDashboardPage() {
         {activeSection === "brands" && (
           <div className="space-y-6">
             <div className="border-b border-[#226192]/10 pb-4">
-              <h3 className="font-['Space_Grotesk'] text-lg font-bold uppercase text-[#226192]">
+              <h3 className="text-lg font-bold uppercase text-[#226192]">
                 Brand Identity & Positioning Settings
               </h3>
               <p className="text-xs text-[#252525]/75">
@@ -924,7 +924,7 @@ function AdminDashboardPage() {
                   className="border border-[#226192]/20 bg-[#FFFFFF] p-6 shadow-sm space-y-3"
                 >
                   <div className="flex items-center justify-between border-b border-[#226192]/10 pb-2">
-                    <h4 className="font-['Space_Grotesk'] text-xl font-bold uppercase text-[#226192]">
+                    <h4 className="text-xl font-bold uppercase text-[#226192]">
                       {b.name}
                     </h4>
                     <span className="border border-[#EF8557] px-2 py-0.5 text-[9px] font-bold uppercase text-[#EF8557]">
@@ -932,7 +932,7 @@ function AdminDashboardPage() {
                     </span>
                   </div>
 
-                  <p className="font-serif italic text-xs text-[#EF8557]">
+                  <p className="text-xs font-medium text-[#EF8557]">
                     &ldquo;{b.tagline}&rdquo;
                   </p>
                   <p className="text-xs text-[#252525]/80">{b.description}</p>
@@ -966,7 +966,7 @@ function AdminDashboardPage() {
         {activeSection === "shipping" && (
           <div className="space-y-6">
             <div className="border-b border-[#226192]/10 pb-4">
-              <h3 className="font-['Space_Grotesk'] text-lg font-bold uppercase text-[#226192]">
+              <h3 className="text-lg font-bold uppercase text-[#226192]">
                 Geo-Wise Courier Zone & Fee Engine
               </h3>
               <p className="text-xs text-[#252525]/75">
@@ -1030,7 +1030,7 @@ function AdminDashboardPage() {
         {activeSection === "wholesale" && (
           <div className="space-y-6">
             <div className="border-b border-[#226192]/10 pb-4">
-              <h3 className="font-['Space_Grotesk'] text-lg font-bold uppercase text-[#226192]">
+              <h3 className="text-lg font-bold uppercase text-[#226192]">
                 Wholesale & B2B Inquiries Pipeline
               </h3>
               <p className="text-xs text-[#252525]/75">
@@ -1046,7 +1046,7 @@ function AdminDashboardPage() {
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#226192]/10 pb-2 gap-2">
                     <div>
-                      <h4 className="font-['Space_Grotesk'] text-base font-bold text-[#226192]">
+                      <h4 className="text-base font-bold text-[#226192]">
                         {lead.companyName}
                       </h4>
                       <p className="text-[11px] text-[#252525]/70">
@@ -1110,7 +1110,7 @@ function AdminDashboardPage() {
         {activeSection === "coupons" && (
           <div className="space-y-6">
             <div className="border-b border-[#226192]/10 pb-4">
-              <h3 className="font-['Space_Grotesk'] text-lg font-bold uppercase text-[#226192]">
+              <h3 className="text-lg font-bold uppercase text-[#226192]">
                 Active Coupons & Promotions
               </h3>
               <p className="text-xs text-[#252525]/75">

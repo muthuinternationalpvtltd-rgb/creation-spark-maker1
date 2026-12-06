@@ -194,16 +194,20 @@ assert(
 // ─────────────────────────────────────────────────────────────
 console.log(`\n${BLUE}[4/6] Auditing Route Metadata & Private Routes...${RESET}`);
 
-// Check private routes have noindex: true
-const privateFiles = [
-  "src/routes/admin.tsx",
+// Check private routes have noindex: true and retail shopping routes are removed
+const privateFiles = ["src/routes/admin.tsx"];
+for (const pf of privateFiles) {
+  const code = fs.readFileSync(path.join(ROOT_DIR, pf), "utf8");
+  assert(code.includes("noindex: true"), `${pf} specifies noindex: true`);
+}
+
+const removedRetailRoutes = [
   "src/routes/account.tsx",
   "src/routes/cart.tsx",
   "src/routes/checkout.tsx",
 ];
-for (const pf of privateFiles) {
-  const code = fs.readFileSync(path.join(ROOT_DIR, pf), "utf8");
-  assert(code.includes("noindex: true"), `${pf} specifies noindex: true`);
+for (const rr of removedRetailRoutes) {
+  assert(!fs.existsSync(path.join(ROOT_DIR, rr)), `${rr} retail shopping route is removed`);
 }
 
 // Check public routes do NOT have noindex: true
@@ -278,7 +282,7 @@ assert(
   "brands.$slug.tsx uses buildBrandCollectionJsonLd with clean CollectionPage/ItemList",
 );
 
-// Individual product pages MUST have Product and Offer schema
+// Individual product pages MUST have Product schema without hidden ratings/offers
 const productsSlugPath = path.join(ROOT_DIR, "src", "routes", "products.$slug.tsx");
 const productsSlugContent = fs.readFileSync(productsSlugPath, "utf8");
 assert(
@@ -288,6 +292,32 @@ assert(
 assert(
   !productsSlugContent.includes('alt=""'),
   "products.$slug.tsx thumbnails have descriptive alt text",
+);
+assert(
+  !productsSlugContent.includes("Star") && !productsSlugContent.includes("ReviewsStore"),
+  "products.$slug.tsx contains no product ratings or customer review sections",
+);
+assert(
+  !productsSlugContent.includes("% OFF"),
+  "products.$slug.tsx contains no promotional discount badges",
+);
+
+const siteComponentContent = fs.readFileSync(path.join(ROOT_DIR, "src", "components", "site.tsx"), "utf8");
+assert(
+  !siteComponentContent.includes("QuickViewModal") && !siteComponentContent.includes("CartStore"),
+  "src/components/site.tsx contains no shopping cart or QuickViewModal code",
+);
+assert(
+  !siteComponentContent.includes("group-hover:opacity-0") && !siteComponentContent.includes("alternate view"),
+  "src/components/site.tsx ProductCard has no hover secondary-image swap",
+);
+assert(
+  !siteComponentContent.includes("% OFF") && !siteComponentContent.includes("New Arrival"),
+  "src/components/site.tsx ProductCard has no promotional badges",
+);
+assert(
+  !siteComponentContent.includes("Star"),
+  "src/components/site.tsx contains no star ratings",
 );
 
 // ─────────────────────────────────────────────────────────────

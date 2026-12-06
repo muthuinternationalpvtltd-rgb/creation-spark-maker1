@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Check,
   ShieldCheck,
-  AlertCircle,
   FileCheck,
   Scale,
   Scissors,
@@ -11,7 +10,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CTASection, Reveal, SectionHeading } from "@/components/site";
+import { CTASection, PageHero, Reveal, SectionHeading } from "@/components/site";
 import { images } from "@/lib/content";
 import { buildSeoHead } from "@/lib/seo";
 
@@ -77,78 +76,18 @@ const qualityStages = [
 function QualityPage() {
   return (
     <div className="bg-[#EAE6DE] text-[#252525]">
-      {/* ═══ EDITORIAL HERO WITH FRAMED INSPECTION VISUAL ═══ */}
-      <section className="relative overflow-hidden bg-[#EAE6DE] pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-[#226192]/15">
-        <div className="page-shell relative z-10">
-          <div className="grid gap-12 lg:grid-cols-12 items-center">
-            {/* Left Copy */}
-            <div className="lg:col-span-7">
-              <Reveal>
-                <div className="inline-flex items-center gap-2 border border-[#226192]/20 bg-[#FFFFFF] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#226192] shadow-sm">
-                  <span className="size-1.5 bg-[#EF8557]" />
-                  Quality &amp; Compliance · 8-Stage Verification
-                </div>
+      <PageHero
+        eyebrow="Quality & Compliance · 8-Stage Verification"
+        title="Quality In Every"
+        accentTitle="Garment."
+        text="We focus on consistent product quality, child-safe materials, and applicable statutory and industry standards across every stage of production."
+        image={images.pageQuality}
+        imageAlt="Quality control inspection at Muthu International"
+        primaryAction={{ label: "Explore Manufacturing", to: "/manufacturing" }}
+        secondaryAction={{ label: "Request Quality Dossier", to: "/request-quote" }}
+      />
 
-                <h1 className="mt-6 text-4xl font-bold uppercase leading-tight tracking-tight text-[#252525] sm:text-6xl lg:text-7xl">
-                  Quality In Every
-                  <br />
-                  <span className="text-[#EF8557]">Garment.</span>
-                </h1>
-
-                <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#252525]/85 sm:text-lg">
-                  We focus on consistent product quality, customer requirements, and applicable
-                  statutory and industry standards across every stage of production.
-                </p>
-
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <Button
-                    asChild
-                    size="lg"
-                    className="border border-[#226192] bg-[#226192] font-bold text-[#FFFFFF] shadow-sm hover:bg-[#1B4E75]"
-                  >
-                    <Link to="/manufacturing" className="flex items-center gap-2">
-                      <span>Explore Manufacturing</span>
-                      <ArrowRight className="size-4" />
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="lg"
-                    className="border-[#226192]/30 bg-[#FFFFFF] text-[#226192] hover:border-[#EF8557] hover:text-[#EF8557]"
-                  >
-                    <Link to="/request-quote">
-                      <span>Request Quality Dossier</span>
-                    </Link>
-                  </Button>
-                </div>
-              </Reveal>
-            </div>
-
-            {/* Right: Framed Quality Visual */}
-            <div className="lg:col-span-5">
-              <Reveal>
-                <div className="relative overflow-hidden border border-[#226192]/25 bg-[#FFFFFF] p-3 shadow-lg">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <img
-                      src={images.pageQuality}
-                      alt="Quality control inspection at Muthu International"
-                      className="size-full object-cover transition-transform duration-700 hover:scale-105"
-                      fetchPriority="high"
-                    />
-                  </div>
-                  <div className="mt-3 flex items-center justify-between px-1 text-[10px] font-bold uppercase tracking-widest text-[#226192]">
-                    <span>0% Azo Dyes · Child-Safe</span>
-                    <span className="text-[#EF8557]">100% Piece Inspection</span>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ QUALITY PROCESS — NUMBERED GRID WITH ICONS ═══ */}
+      {/* ═══ QUALITY PROCESS — NUMBERED GRID ═══ */}
       <section className="bg-[#EAE6DE] py-20 sm:py-28">
         <div className="page-shell">
           <SectionHeading
@@ -162,20 +101,19 @@ function QualityPage() {
               const Icon = q.icon;
               return (
                 <Reveal key={q.title}>
-                  <div className="group relative flex h-full flex-col overflow-hidden border border-[#226192]/10 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#EF8557] hover:shadow-xl">
-                    {/* Large watermark number */}
-                    <span className="pointer-events-none absolute -right-2 -top-4 font-['Space_Grotesk'] text-[80px] font-extrabold leading-none text-[#226192]/[0.04] transition-all duration-500 group-hover:text-[#EF8557]/[0.08]">
+                  <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#226192]/15 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#EF8557] hover:shadow-xl">
+                    <span className="pointer-events-none absolute right-3 top-2 text-5xl font-extrabold leading-none text-[#226192]/[0.06]">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
 
-                    <div className="flex size-10 items-center justify-center border border-[#226192]/15 bg-[#EAE6DE] text-[#226192] transition-all group-hover:bg-[#226192] group-hover:text-white">
+                    <div className="flex size-10 items-center justify-center rounded-xl border border-[#226192]/15 bg-[#EAE6DE] text-[#226192] transition-colors group-hover:bg-[#226192] group-hover:text-white">
                       <Icon className="size-4" />
                     </div>
 
-                    <h3 className="mt-5 font-['Space_Grotesk'] text-base font-bold uppercase tracking-tight text-[#226192] group-hover:text-[#EF8557]">
+                    <h3 className="mt-5 text-lg font-bold uppercase tracking-tight text-[#226192] group-hover:text-[#EF8557]">
                       {q.title}
                     </h3>
-                    <p className="mt-2 flex-1 text-xs leading-relaxed text-[#252525]/75">
+                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#252525]/80">
                       {q.desc}
                     </p>
 
@@ -188,75 +126,43 @@ function QualityPage() {
         </div>
       </section>
 
-      {/* ═══ COMMITMENT — SPLIT PANEL WITH ACCENT ═══ */}
-      <section className="border-t border-[#226192]/15 bg-[#EAE6DE] py-20">
+      {/* ═══ COMMITMENT — VISUAL + SPLIT PANEL ═══ */}
+      <section className="border-t border-[#226192]/15 bg-[#FFFFFF] py-20">
         <div className="page-shell">
-          <div className="grid overflow-hidden shadow-lg lg:grid-cols-12">
-            {/* Left content */}
-            <div className="bg-white p-10 lg:col-span-7 lg:p-14">
-              <Reveal>
-                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#EF8557]">
-                  Our commitment
-                </span>
-                <h3 className="mt-3 font-['Space_Grotesk'] text-2xl font-extrabold uppercase tracking-tight text-[#226192] sm:text-3xl">
-                  Quality is part of every relationship
-                </h3>
-                <p className="mt-4 text-sm leading-relaxed text-[#252525]/85">
-                  We understand that quality, comfort and consistency matter in children's clothing.
-                  Our team works to meet customer requirements and build lasting relationships
-                  through reliable manufacturing practices.
-                </p>
-                <div className="mt-6 grid grid-cols-2 gap-3 text-xs text-[#226192]">
-                  {[
-                    "Kidswear as our core specialization",
-                    "In-house design and development",
-                    "Modern manufacturing facilities",
-                    "Applicable requirements and standards",
-                  ].map((item) => (
-                    <div key={item} className="flex items-center gap-2">
-                      <Check className="size-4 shrink-0 text-[#EF8557]" />
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
+          <div className="grid gap-10 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-5">
+              <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-[#226192]/20 bg-[#EAE6DE] shadow-md">
+                <img
+                  src={images.quality}
+                  alt="Garment stitching and fabric inspection at Muthu International"
+                  className="size-full object-cover"
+                />
+              </div>
             </div>
 
-            {/* Right accent panel */}
-            <div className="bg-gradient-to-br from-[#226192] to-[#1a4d75] p-10 text-white lg:col-span-5 lg:p-14">
+            <div className="lg:col-span-7">
               <Reveal>
-                <div className="flex items-center gap-2">
-                  <AlertCircle className="size-5 text-[#EF8557]" />
-                  <span className="text-xs font-bold uppercase tracking-wider">
-                    Manufacturing Profile
-                  </span>
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-white/80">
-                  Established domestic kidswear manufacturer serving customers across India.
+                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#EF8557]">
+                  Our Commitment
+                </span>
+                <h2 className="mt-3 text-2xl font-bold uppercase tracking-tight text-[#226192] sm:text-3xl">
+                  Quality is part of every relationship
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-[#252525]/85">
+                  We understand that quality, comfort and consistency matter in children&apos;s
+                  clothing. Our team works to meet customer requirements and build lasting
+                  relationships through reliable manufacturing practices.
                 </p>
-                <div className="mt-6 space-y-3">
-                  <div className="border-l-2 border-[#EF8557] pl-4 text-sm text-white/90">
-                    Established in 2000 · Two operational factories · 100+ employees
-                  </div>
-                  <p className="text-xs text-white/50">
-                    In-house design team · Dedicated warehouse · Modern machinery
-                  </p>
-                </div>
-
-                {/* Mini stats */}
-                <div className="mt-8 grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
+                <div className="mt-6 grid sm:grid-cols-2 gap-3 text-sm text-[#226192]">
                   {[
-                    { num: "25+", label: "Years" },
-                    { num: "2", label: "Factories" },
-                    { num: "100+", label: "Team" },
-                  ].map((s) => (
-                    <div key={s.label} className="text-center">
-                      <p className="font-['Space_Grotesk'] text-xl font-extrabold text-[#EF8557]">
-                        {s.num}
-                      </p>
-                      <p className="text-[9px] font-bold uppercase tracking-wider text-white/40">
-                        {s.label}
-                      </p>
+                    "Kidswear as our core specialization",
+                    "0% AZO dyes · child-safe materials",
+                    "In-house design and daily sampling",
+                    "100% piece inspection before dispatch",
+                  ].map((item) => (
+                    <div key={item} className="flex items-center gap-2 font-semibold">
+                      <Check className="size-4 shrink-0 text-[#EF8557]" />
+                      <span>{item}</span>
                     </div>
                   ))}
                 </div>

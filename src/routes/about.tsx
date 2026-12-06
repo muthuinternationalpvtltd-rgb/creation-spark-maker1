@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Users, Factory, Palette, Package, Award, MapPin } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { CTASection, Reveal, SectionHeading } from "@/components/site";
+import { CTASection, PageHero, Reveal, SectionHeading } from "@/components/site";
 import { images } from "@/lib/content";
 import { buildSeoHead } from "@/lib/seo";
 
@@ -115,91 +114,17 @@ function AboutPage() {
 
   return (
     <div className="bg-[#EAE6DE] text-[#252525]">
-      {/* ═══ SIGNATURE WARM IVORY & DEEP BLUE ABOUT HERO ═══ */}
-      <section className="relative overflow-hidden border-b border-[#226192]/20 bg-[#EAE6DE] pt-28 pb-20 sm:pt-36 sm:pb-28">
-        <div className="page-shell">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <div className="inline-flex items-center gap-2 border border-[#226192]/25 bg-[#FFFFFF] px-3.5 py-1 text-xs font-bold tracking-widest text-[#226192] uppercase shadow-sm">
-                  <span className="size-2 bg-[#EF8557]" />
-                  <span>About Muthu International · Tirupur Garment Heritage</span>
-                </div>
-
-                <h1 className="mt-6 font-serif text-4xl font-bold uppercase leading-tight tracking-tight text-[#252525] sm:text-6xl lg:text-7xl">
-                  Over 25 Years in
-                  <br />
-                  <span className="text-[#EF8557]">Kidswear Manufacturing.</span>
-                </h1>
-
-                <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#252525]/85 sm:text-lg">
-                  Established in 2000 in Tirupur, Muthu International brings garment industry
-                  experience, in-house daily design development, and two modern manufacturing
-                  factories together to serve brands and customers across India.
-                </p>
-
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <Button
-                    asChild
-                    size="lg"
-                    className="border border-[#226192] bg-[#226192] font-bold text-[#FFFFFF] shadow-sm hover:bg-[#1B4E75]"
-                  >
-                    <Link to="/manufacturing" className="flex items-center gap-2">
-                      <span>Our Facilities</span>
-                      <ArrowRight className="size-4" />
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="lg"
-                    className="border-[#226192]/30 bg-[#FFFFFF] text-[#226192] hover:border-[#EF8557] hover:text-[#EF8557]"
-                  >
-                    <Link to="/contact">
-                      <span>Contact Our Team</span>
-                    </Link>
-                  </Button>
-                </div>
-              </Reveal>
-            </div>
-
-            {/* Right: HD Team & Factory Review Image */}
-            <div className="lg:col-span-5">
-              <Reveal>
-                <div className="relative overflow-hidden rounded-2xl border border-[#226192]/25 bg-[#FFFFFF] p-3 shadow-lg">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-                    <img
-                      src={images.pageAbout}
-                      alt="Muthu International team reviewing kidswear samples"
-                      className="size-full object-cover transition-transform duration-500 hover:scale-105"
-                      loading="eager"
-                      decoding="async"
-                    />
-                    <div className="absolute top-3 right-3 rounded-full bg-[#226192] px-3 py-1 text-[11px] font-bold text-[#FFFFFF]">
-                      Since 2000
-                    </div>
-                  </div>
-
-                  <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
-                    <div className="rounded-lg bg-[#EAE6DE]/70 p-2.5 border border-[#226192]/15">
-                      <strong className="block text-base font-bold text-[#226192]">25+</strong>
-                      <span className="text-[10px] text-[#252525]/75 uppercase">Years</span>
-                    </div>
-                    <div className="rounded-lg bg-[#EAE6DE]/70 p-2.5 border border-[#226192]/15">
-                      <strong className="block text-base font-bold text-[#EF8557]">2</strong>
-                      <span className="text-[10px] text-[#252525]/75 uppercase">Factories</span>
-                    </div>
-                    <div className="rounded-lg bg-[#EAE6DE]/70 p-2.5 border border-[#226192]/15">
-                      <strong className="block text-base font-bold text-[#226192]">100+</strong>
-                      <span className="text-[10px] text-[#252525]/75 uppercase">Team</span>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="About Muthu International · Tirupur Garment Heritage"
+        title="Over 25 Years in"
+        accentTitle="Kidswear Manufacturing."
+        text="Established in 2000 in Tirupur, Muthu International brings garment industry experience, in-house daily design development, and two modern manufacturing factories together to serve brands and customers across India."
+        image={images.pageAbout}
+        imageAlt="Muthu International team reviewing kidswear samples"
+        imagePosition="top"
+        primaryAction={{ label: "Our Facilities", to: "/manufacturing" }}
+        secondaryAction={{ label: "Contact Our Team", to: "/contact" }}
+      />
 
       {/* ═══ FLOATING STAT CARDS SECTION ═══ */}
       <section className="relative -mt-1 bg-[#EAE6DE] py-20">
@@ -209,12 +134,12 @@ function AboutPage() {
               const Icon = s.icon;
               return (
                 <Reveal key={s.label}>
-                  <div className="group relative overflow-hidden border border-[#226192]/15 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                  <div className="group relative overflow-hidden rounded-2xl border border-[#226192]/15 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                     <div
                       className={`absolute -right-4 -top-4 size-20 rounded-full bg-gradient-to-br ${s.color} opacity-[0.07] transition-all duration-500 group-hover:scale-150 group-hover:opacity-[0.12]`}
                     />
                     <Icon className="size-5 text-[#EF8557]" />
-                    <p className="mt-3 font-['Space_Grotesk'] text-3xl font-extrabold tracking-tight text-[#226192]">
+                    <p className="mt-3 text-3xl font-extrabold tracking-tight text-[#226192]">
                       {s.num}
                     </p>
                     <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#252525]/60">
@@ -231,41 +156,30 @@ function AboutPage() {
       {/* ═══ SPLIT STORY SECTION — IMAGE + TEXT ═══ */}
       <section className="bg-[#EAE6DE] py-20 sm:py-28">
         <div className="page-shell">
-          <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
-            <Reveal>
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+            <Reveal className="lg:col-span-6">
               <div className="relative">
-                {/* Decorative frame */}
-                <div className="absolute -bottom-5 -right-5 top-5 left-5 border-2 border-[#226192]/15" />
-                <div className="relative aspect-[4/5] overflow-hidden bg-white shadow-xl">
+                <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-[#226192]/25 bg-white shadow-xl">
                   <img
                     src={images.bloomCraft || images.factory}
                     loading="lazy"
-                    className="size-full object-cover transition-transform duration-700 hover:scale-105"
+                    className="size-full object-cover"
                     alt="Artisanal craftsmanship at Muthu International"
                   />
-                  {/* Corner accent */}
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#226192]/90 to-transparent p-6 pt-16">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#EF8557]">
-                      Since 2000
-                    </p>
-                    <p className="mt-1 font-['Space_Grotesk'] text-lg font-bold text-white">
-                      Crafting Children's Clothing
-                    </p>
-                  </div>
                 </div>
               </div>
             </Reveal>
 
-            <Reveal>
+            <Reveal className="lg:col-span-6">
               <div className="flex items-center gap-2 text-[#EF8557]">
                 <span className="size-2 rounded-full bg-[#EF8557]" />
                 <p className="text-[11px] font-bold uppercase tracking-[0.22em]">
-                  Our Purpose & Heritage
+                  Our Purpose &amp; Heritage
                 </p>
               </div>
 
-              <h2 className="mt-4 font-['Space_Grotesk'] text-3xl font-extrabold uppercase tracking-tight text-[#226192] sm:text-5xl">
-                Dedicated to children's clothing since 2000.
+              <h2 className="mt-4 text-3xl font-bold uppercase tracking-tight text-[#226192] sm:text-5xl">
+                Dedicated to children&apos;s clothing since 2000.
               </h2>
 
               <p className="mt-6 text-base leading-relaxed text-[#252525]/85">
@@ -282,9 +196,9 @@ function AboutPage() {
 
               {/* Quote accent */}
               <div className="mt-8 border-l-4 border-[#EF8557] bg-[#226192]/5 p-6">
-                <p className="font-serif text-lg italic leading-relaxed text-[#226192]">
-                  "We combine experience, creativity and reliable manufacturing to build lasting
-                  customer relationships."
+                <p className="text-lg font-medium leading-relaxed text-[#226192]">
+                  &ldquo;We combine experience, creativity and reliable manufacturing to build lasting
+                  customer relationships.&rdquo;
                 </p>
               </div>
 
@@ -293,7 +207,7 @@ function AboutPage() {
                 className="group mt-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#226192] transition-colors hover:text-[#EF8557]"
               >
                 <span className="border-b border-[#226192]/40 pb-0.5 group-hover:border-[#EF8557]">
-                  Start a Conversation
+                  Get Manufacturing Quote
                 </span>
                 <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
               </Link>
@@ -311,7 +225,7 @@ function AboutPage() {
                 <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#EF8557]">
                   Company at a glance
                 </span>
-                <h3 className="mt-2 font-['Space_Grotesk'] text-2xl font-bold uppercase tracking-tight">
+                <h3 className="mt-2 text-2xl font-bold uppercase tracking-tight">
                   An established manufacturing team
                 </h3>
               </div>
@@ -325,10 +239,10 @@ function AboutPage() {
                   ["Market", "Customers across India"],
                 ].map(([dt, dd]) => (
                   <div key={dt} className="border-l-2 border-[#EF8557]/40 pl-4">
-                    <dt className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">
+                    <dt className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">
                       {dt}
                     </dt>
-                    <dd className="mt-1 text-sm font-semibold text-white/90">{dd}</dd>
+                    <dd className="mt-1 text-sm font-semibold text-white/95">{dd}</dd>
                   </div>
                 ))}
               </dl>
@@ -378,7 +292,7 @@ function AboutPage() {
 
                     {/* Animated content card */}
                     <div
-                      className={`ml-10 w-full border bg-white p-6 shadow-sm transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-lg lg:ml-0 lg:w-[calc(50%-2.25rem)] ${
+                      className={`ml-10 w-full rounded-2xl border bg-white p-6 shadow-sm transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-lg lg:ml-0 lg:w-[calc(50%-2.25rem)] ${
                         isLeft ? "lg:mr-auto lg:pr-10" : "lg:ml-auto lg:pl-10"
                       } ${
                         isActive
@@ -388,13 +302,11 @@ function AboutPage() {
                             }`
                       }`}
                     >
-                      <span className="font-['Space_Grotesk'] text-2xl font-extrabold text-[#EF8557]">
-                        {m.year}
-                      </span>
-                      <h4 className="mt-1 font-['Space_Grotesk'] text-lg font-bold uppercase tracking-tight text-[#226192]">
+                      <span className="text-2xl font-extrabold text-[#EF8557]">{m.year}</span>
+                      <h4 className="mt-1 text-lg font-bold uppercase tracking-tight text-[#226192]">
                         {m.title}
                       </h4>
-                      <p className="mt-2 text-sm leading-relaxed text-[#252525]/75">{m.desc}</p>
+                      <p className="mt-2 text-base leading-relaxed text-[#252525]/80">{m.desc}</p>
                     </div>
                   </div>
                 );
@@ -427,13 +339,13 @@ function AboutPage() {
             ].map((item) => (
               <Reveal key={item.label}>
                 <div
-                  className={`group flex h-full flex-col justify-between bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${item.accent}`}
+                  className={`group flex h-full flex-col justify-between rounded-2xl bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${item.accent}`}
                 >
                   <div>
-                    <h3 className="font-['Space_Grotesk'] text-xl font-bold uppercase tracking-tight text-[#226192]">
+                    <h3 className="text-xl font-bold uppercase tracking-tight text-[#226192]">
                       {item.label}
                     </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-[#252525]/80">{item.text}</p>
+                    <p className="mt-4 text-base leading-relaxed text-[#252525]/85">{item.text}</p>
                   </div>
                   <div className="mt-6 h-px w-12 bg-[#EF8557]/40 transition-all duration-300 group-hover:w-20 group-hover:bg-[#EF8557]" />
                 </div>

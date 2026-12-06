@@ -1,18 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  Check,
-  Leaf,
-  Recycle,
-  Droplets,
-  ShieldCheck,
-  Sun,
-  Heart,
-  Sparkles,
-  ArrowRight,
-  Award,
-} from "lucide-react";
+import { Check, Leaf, Recycle, Droplets, ShieldCheck, Sun, Heart, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CTASection, Reveal, SectionHeading } from "@/components/site";
+import { CTASection, PageHero, Reveal, SectionHeading } from "@/components/site";
 import { images } from "@/lib/content";
 import { buildSeoHead } from "@/lib/seo";
 
@@ -35,165 +24,70 @@ export const Route = createFileRoute("/sustainability")({
 const ecoPillars = [
   {
     icon: Leaf,
-    title: "Pure Organic Fibers",
-    subtitle: "GOTS-Compliant Sourcing",
-    desc: "We prioritize long-staple organic combed cotton cultivated without synthetic pesticides or genetic modification, yielding softer yarns that soothe baby and child skin.",
-    metrics: "100% Natural Yarns Available",
+    title: "Pure Combed Cotton Fibers",
+    subtitle: "Responsible Sourcing",
+    desc: "We prioritize long-staple combed cotton yarns yielding softer, breathable garments suitable for sensitive baby and children's skin.",
+    metrics: "100% Natural Cotton Options",
   },
   {
     icon: Droplets,
     title: "Zero Liquid Discharge (ZLD)",
     subtitle: "Closed-Loop Water Recycling",
-    desc: "Our processing ecosystem utilizes advanced biological effluent treatment plants (ETP) and multi-stage reverse osmosis, reclaiming over 90% of processing water for reuse.",
-    metrics: ">90% Water Recycled",
+    desc: "Our dyeing partner ecosystem utilizes effluent treatment plants (ETP) and multi-stage water reclamation for responsible textile processing.",
+    metrics: "Closed-Loop Water Treatment",
   },
   {
     icon: ShieldCheck,
     title: "Hypoallergenic Dyes",
-    subtitle: "OEKO-TEX Class 1 Safe",
-    desc: "Every dye formulation is rigorously tested to be free of AZO compounds, heavy metals, formaldehyde, and endocrine disruptors, passing stringent saliva and perspiration fastness.",
-    metrics: "Zero Harmful Chemicals",
+    subtitle: "AZO-Free & Skin Safe",
+    desc: "Every dye formulation is selected to be free of AZO compounds and harsh chemicals, prioritizing comfort and child safety.",
+    metrics: "0% AZO Dyes",
   },
   {
     icon: Sun,
-    title: "Renewable Energy Transition",
-    subtitle: "Solar & Energy Conservation",
-    desc: "Our production units leverage rooftop solar arrays and energy-efficient servo-driven sewing equipment, drastically minimizing our operational carbon footprint per piece.",
-    metrics: "Solar-Assisted Power",
+    title: "Energy Conservation",
+    subtitle: "Efficient Factory Equipment",
+    desc: "Our production units use energy-efficient servo-driven sewing equipment to minimize operational energy demand per garment.",
+    metrics: "Modern Servo Machinery",
   },
   {
     icon: Heart,
-    title: "Ethical Human Dignity",
-    subtitle: "100+ Happy Artisans",
-    desc: "We strictly uphold zero child labor, fair living wages, comprehensive healthcare coverage, and safe, naturally ventilated ergonomic workspaces for all our employees.",
+    title: "Ethical Workplace Standards",
+    subtitle: "100+ Team Members",
+    desc: "We uphold fair wages, safe ventilated production floors, and zero child labor across our Tirupur operations.",
     metrics: "100% Ethical Workplace",
   },
   {
     icon: Recycle,
-    title: "Zero-Waste Patterning",
-    subtitle: "Circular Fabric Management",
-    desc: "Computerized nesting algorithms achieve up to 88% fabric yield efficiency. Fabric cut-waste is sorted and diverted to domestic recycling for insulation and paper mills.",
-    metrics: "Circular Cut-Waste Stream",
+    title: "Efficient Pattern Nesting",
+    subtitle: "Fabric Waste Reduction",
+    desc: "Computerized pattern nesting maximizes fabric yield while sorting cotton cutting waste for industrial recycling streams.",
+    metrics: "Responsible Cut-Waste Stream",
   },
 ];
 
 const babySafetyChecks = [
   "Nickel-free, anti-corrosion snaps to prevent contact dermatitis",
-  "Reinforced button attachment tested to withstand >90N pull force",
-  "Soft-touch heat seal labels replacing scratching woven neck tags",
-  "Lead-free, non-phthalate plastisol and water-based discharge prints",
-  "Smooth flatlock and overlock seam finishes that protect delicate skin",
-  "Pre-washed and sanitized fabric rolls preventing post-purchase shrinkage",
+  "Reinforced button and trim attachment tested for child safety",
+  "Soft-touch neck labels replacing scratchy woven neck tags",
+  "AZO-free, non-phthalate water-based prints",
+  "Smooth flatlock and overlock seam finishes for delicate skin",
+  "Pre-washed bio-finished fabric rolls reducing post-wash shrinkage",
 ];
 
 function SustainabilityPage() {
   return (
     <div className="bg-[#EAE6DE] text-[#252525]">
-      {/* ═══ SIGNATURE WARM IVORY & DEEP BLUE SUSTAINABILITY HERO ═══ */}
-      <section className="relative overflow-hidden border-b border-[#226192]/20 bg-[#EAE6DE] pt-28 pb-20 sm:pt-36 sm:pb-28">
-        <div className="page-shell">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#226192]/25 bg-[#FFFFFF] px-4 py-1.5 text-xs font-bold tracking-widest text-[#226192] uppercase shadow-sm">
-                  <span className="size-2 rounded-full bg-[#EF8557]" />
-                  <span>Conscious Stewardship</span>
-                </div>
-                <h1 className="mt-6 font-['Space_Grotesk'] text-4xl font-extrabold uppercase leading-tight tracking-tight text-[#226192] sm:text-6xl lg:text-7xl">
-                  Gentle on Skin.
-                  <br />
-                  <span className="text-[#EF8557]">Kind to Nature.</span>
-                </h1>
-                <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#252525]/85 sm:text-lg">
-                  Children deserve clothes crafted with purity and care. At Muthu International, our
-                  environmental responsibility spans every meter of fabric—from certified organic
-                  cotton yarns to zero-discharge water recycling.
-                </p>
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <Button
-                    asChild
-                    size="lg"
-                    className="border border-[#226192] bg-[#226192] font-bold text-[#FFFFFF] shadow-sm hover:bg-[#1B4E75]"
-                  >
-                    <Link to="/request-quote" className="flex items-center gap-2">
-                      <span>Source Sustainable Kidswear</span>
-                      <ArrowRight className="size-4" />
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="lg"
-                    className="border-[#226192]/30 bg-[#FFFFFF] text-[#226192] hover:border-[#EF8557] hover:text-[#EF8557]"
-                  >
-                    <Link to="/quality">
-                      <span>Review Lab Safety Standards</span>
-                    </Link>
-                  </Button>
-                </div>
-              </Reveal>
-            </div>
-
-            {/* Floating Eco Credentials */}
-            <div className="lg:col-span-5">
-              <Reveal>
-                <div className="overflow-hidden rounded-2xl border border-[#226192]/25 bg-[#FFFFFF] p-6 shadow-lg">
-                  <div className="flex items-center justify-between border-b border-[#226192]/15 pb-4">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#226192]">
-                      Eco-Purity Scorecard
-                    </span>
-                    <Award className="size-5 text-[#EF8557]" />
-                  </div>
-
-                  <div className="mt-6 space-y-4 text-xs">
-                    <div className="rounded-xl border border-[#226192]/15 bg-[#EAE6DE]/60 p-4">
-                      <div className="flex items-center justify-between">
-                        <strong className="text-sm font-bold text-[#226192]">
-                          Water Reclamation Rate
-                        </strong>
-                        <span className="font-['Space_Grotesk'] text-base font-bold text-[#EF8557]">
-                          92%
-                        </span>
-                      </div>
-                      <p className="mt-1 text-[11px] text-[#252525]/75">
-                        Closed-loop biological ETP and reverse osmosis system
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl border border-[#226192]/15 bg-[#EAE6DE]/60 p-4">
-                      <div className="flex items-center justify-between">
-                        <strong className="text-sm font-bold text-[#226192]">
-                          Chemical Safety Grade
-                        </strong>
-                        <span className="font-['Space_Grotesk'] text-base font-bold text-[#226192]">
-                          Class 1
-                        </span>
-                      </div>
-                      <p className="mt-1 text-[11px] text-[#252525]/75">
-                        OEKO-TEX standard compliant for direct infant skin contact
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl border border-[#226192]/15 bg-[#EAE6DE]/60 p-4">
-                      <div className="flex items-center justify-between">
-                        <strong className="text-sm font-bold text-[#226192]">
-                          Ethical Workplace
-                        </strong>
-                        <span className="font-['Space_Grotesk'] text-base font-bold text-[#EF8557]">
-                          100% Fair
-                        </span>
-                      </div>
-                      <p className="mt-1 text-[11px] text-[#252525]/75">
-                        Over 100 respected employees with full healthcare & fair wages
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Conscious Stewardship · Tirupur"
+        title="Gentle on Skin."
+        accentTitle="Responsible Craft."
+        text="Children deserve clothes crafted with care. At Muthu International, responsible production spans every meter of fabric—from combed cotton yarns to AZO-free dyes and ethical workplace standards."
+        image={images.bloomCraft}
+        imageAlt="Natural combed cotton fabric craftsmanship at Muthu International"
+        primaryAction={{ label: "Get Quote", to: "/request-quote" }}
+        secondaryAction={{ label: "Review Safety Standards", to: "/quality" }}
+      />
 
       {/* 6 Core Stewardship Pillars */}
       <section className="py-20 sm:py-28">
@@ -201,29 +95,29 @@ function SustainabilityPage() {
           <SectionHeading
             eyebrow="Our Commitment in Action"
             title="Six Pillars of Responsible Production"
-            text="How every garment is woven with consideration for the environment, our community, and the future generation."
+            text="How every garment is woven and finished with consideration for children's comfort, our team, and our environment."
           />
 
-          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {ecoPillars.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <Reveal key={pillar.title}>
-                  <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E3E8E5] bg-[#FFFFFF] p-8 shadow-sm transition-all duration-300 hover:border-[#10B981] hover:shadow-xl">
+                  <div className="flex h-full flex-col justify-between rounded-2xl border border-[#226192]/20 bg-[#FFFFFF] p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#EF8557] hover:shadow-md">
                     <div>
-                      <div className="flex size-12 items-center justify-center rounded-xl bg-[#0A2317] text-[#34D399]">
+                      <div className="flex size-12 items-center justify-center rounded-xl bg-[#226192] text-[#FFFFFF]">
                         <Icon className="size-6" />
                       </div>
-                      <span className="mt-6 block text-[11px] font-bold uppercase tracking-wider text-[#10B981]">
+                      <span className="mt-6 block text-[11px] font-bold uppercase tracking-wider text-[#EF8557]">
                         {pillar.subtitle}
                       </span>
-                      <h3 className="mt-1 font-['Space_Grotesk'] text-xl font-bold text-[#0A2317]">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#4A5568]">{pillar.desc}</p>
+                      <h3 className="mt-1 text-xl font-bold text-[#226192]">{pillar.title}</h3>
+                      <p className="mt-3 text-base leading-relaxed text-[#252525]/85">
+                        {pillar.desc}
+                      </p>
                     </div>
-                    <div className="mt-6 border-t border-[#E3E8E5] pt-4">
-                      <span className="inline-block rounded-full bg-[#ECFDF5] px-3 py-1 font-mono text-xs font-bold text-[#065F46]">
+                    <div className="mt-6 border-t border-[#226192]/15 pt-4">
+                      <span className="inline-block rounded-lg bg-[#EAE6DE]/70 px-3 py-1 font-mono text-xs font-bold text-[#226192]">
                         {pillar.metrics}
                       </span>
                     </div>
@@ -235,57 +129,47 @@ function SustainabilityPage() {
         </div>
       </section>
 
-      {/* Child Skin Safety Certification Section */}
-      <section className="border-y border-[#E3E8E5] bg-[#F0FDF4] py-20 sm:py-28">
+      {/* Child Skin Safety Section */}
+      <section className="border-y border-[#226192]/15 bg-[#FFFFFF] py-20 sm:py-28">
         <div className="page-shell">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-6">
               <Reveal>
-                <div className="relative overflow-hidden rounded-2xl border border-[#10B981]/30 shadow-xl">
+                <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-[#226192]/25 shadow-xl">
                   <img
-                    src={images.bloomCraft}
-                    alt="Natural cotton fabric texture"
-                    className="aspect-[4/5] size-full object-cover"
+                    src={images.quality}
+                    width={1200}
+                    height={900}
+                    alt="Child-safe garment finishing and inspection at Muthu International"
+                    className="size-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A2317] via-transparent to-transparent opacity-80" />
-                  <div className="absolute bottom-6 left-6 right-6 text-[#FFFFFF]">
-                    <span className="text-xs font-bold uppercase tracking-widest text-[#34D399]">
-                      Pediatric Safety
-                    </span>
-                    <h3 className="mt-1 font-['Space_Grotesk'] text-2xl font-bold">
-                      Tested for Sensitive Skin
-                    </h3>
-                    <p className="mt-2 text-xs text-[#D1FAE5]">
-                      Zero synthetic pesticide residue. Bio-washed for cloud-like touch.
-                    </p>
-                  </div>
                 </div>
               </Reveal>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-6">
               <Reveal>
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#065F46]">
-                  Rigorous Protection
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#EF8557]">
+                  Child Safety Protocol
                 </span>
-                <h2 className="mt-2 font-['Space_Grotesk'] text-3xl font-extrabold text-[#0A2317] sm:text-4xl">
-                  Built to the World's Strictest Children's Standards
+                <h2 className="mt-2 text-3xl font-bold text-[#226192] sm:text-4xl">
+                  Built for Sensitive Young Skin
                 </h2>
-                <p className="mt-4 text-base text-[#4A5568]">
-                  Babies and children have thinner, more permeable skin than adults. We construct
-                  garments with zero-compromise mechanical and chemical safety checklists.
+                <p className="mt-4 text-base text-[#252525]/80">
+                  Infants and children require softer fabrics and safer hardware. Every garment line
+                  follows strict mechanical and dye-safety checklists.
                 </p>
 
                 <div className="mt-8 grid gap-3.5 sm:grid-cols-2">
                   {babySafetyChecks.map((check) => (
                     <div
                       key={check}
-                      className="flex items-start gap-3 rounded-xl border border-[#10B981]/20 bg-[#FFFFFF] p-3.5 shadow-sm"
+                      className="flex items-start gap-3 rounded-xl border border-[#226192]/15 bg-[#EAE6DE]/40 p-3.5 transition-colors hover:bg-[#EAE6DE]/70"
                     >
-                      <div className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#10B981] text-[#FFFFFF]">
+                      <div className="flex size-5 shrink-0 items-center justify-center rounded-md bg-[#226192] text-[#FFFFFF]">
                         <Check className="size-3" />
                       </div>
-                      <span className="text-xs font-medium text-[#1C2826] leading-relaxed">
+                      <span className="text-sm font-medium text-[#252525] leading-relaxed">
                         {check}
                       </span>
                     </div>
@@ -297,7 +181,6 @@ function SustainabilityPage() {
         </div>
       </section>
 
-      {/* Sustainable Manufacturing CTA */}
       <CTASection />
     </div>
   );

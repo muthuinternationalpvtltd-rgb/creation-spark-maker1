@@ -14,8 +14,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { SectionHeading, Reveal } from "@/components/site";
-import { WholesaleStore, brandsList } from "@/lib/content";
+import { SectionHeading, PageHero, Reveal } from "@/components/site";
+import { WholesaleStore, brandsList, images } from "@/lib/content";
 import { submitWholesaleEmailFn } from "@/lib/booking-server";
 import { buildSeoHead } from "@/lib/seo";
 
@@ -114,53 +114,43 @@ function WholesalePage() {
   };
 
   return (
-    <div className="bg-[#EAE6DE] text-[#252525] min-h-screen pt-28 pb-20">
-      <div className="page-shell">
-        {/* Hero Header */}
-        <section className="border-b border-[#226192]/20 pb-16">
-          <Reveal>
-            <div className="inline-flex items-center gap-2 border border-[#226192]/25 bg-[#FFFFFF] px-3.5 py-1 text-xs font-bold tracking-widest text-[#226192] uppercase shadow-sm">
-              <span className="size-2 bg-[#EF8557]" />
-              <span>Tirupur Direct Garment Manufacturing · Established 2000</span>
-            </div>
-            <h1 className="mt-4 font-serif text-4xl font-bold uppercase leading-tight tracking-tight text-[#252525] sm:text-6xl">
-              Direct-from-Mill Wholesale &amp; B2B Distribution.
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#252525]/85 sm:text-lg">
-              Partner directly with Muthu International Private Limited in Tirupur, India. Over 25
-              years of specialized kidswear production, two operational factories, daily design
-              developments, and nationwide logistical reach.
-            </p>
+    <div className="bg-[#EAE6DE] text-[#252525] min-h-screen">
+      <PageHero
+        eyebrow="Tirupur Direct Garment Manufacturing · Established 2000"
+        title="Direct-from-Mill Wholesale"
+        accentTitle="& B2B Distribution."
+        text="Partner directly with Muthu International Private Limited in Tirupur, India. Over 25 years of specialized kidswear production, two operational factories, daily design developments, and nationwide logistical reach."
+        image={images.factory}
+        imageAlt="Muthu International Tirupur manufacturing facility for wholesale supply"
+        primaryAction={{ label: "Request Quote", to: "/request-quote" }}
+        secondaryAction={{ label: "Browse Product Catalogue", to: "/products" }}
+      />
 
-            <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-[#226192]/15 pt-6">
-              <div className="border border-[#226192]/15 bg-[#FFFFFF] p-4">
-                <span className="font-serif text-2xl sm:text-3xl font-bold text-[#226192]">
-                  250K+
-                </span>
+      <div className="page-shell pt-10 pb-20">
+        {/* Key Production Metrics */}
+        <section className="border-b border-[#226192]/20 pb-12">
+          <Reveal>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div className="rounded-2xl border border-[#226192]/15 bg-[#FFFFFF] p-4 shadow-sm">
+                <span className="text-2xl sm:text-3xl font-bold text-[#226192]">250K+</span>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-[#252525]/60 mt-0.5">
                   Monthly Capacity
                 </p>
               </div>
-              <div className="border border-[#226192]/15 bg-[#FFFFFF] p-4">
-                <span className="font-serif text-2xl sm:text-3xl font-bold text-[#226192]">
-                  2 Facilities
-                </span>
+              <div className="rounded-2xl border border-[#226192]/15 bg-[#FFFFFF] p-4 shadow-sm">
+                <span className="text-2xl sm:text-3xl font-bold text-[#226192]">2 Facilities</span>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-[#252525]/60 mt-0.5">
                   Asher Nagar &amp; Avinashi Rd
                 </p>
               </div>
-              <div className="border border-[#226192]/15 bg-[#FFFFFF] p-4">
-                <span className="font-serif text-2xl sm:text-3xl font-bold text-[#226192]">
-                  100% GOTS
-                </span>
+              <div className="rounded-2xl border border-[#226192]/15 bg-[#FFFFFF] p-4 shadow-sm">
+                <span className="text-2xl sm:text-3xl font-bold text-[#226192]">100% Cotton</span>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-[#252525]/60 mt-0.5">
                   Pure Combed Cotton
                 </p>
               </div>
-              <div className="border border-[#226192]/15 bg-[#FFFFFF] p-4">
-                <span className="font-serif text-2xl sm:text-3xl font-bold text-[#226192]">
-                  0% Azo Dyes
-                </span>
+              <div className="rounded-2xl border border-[#226192]/15 bg-[#FFFFFF] p-4 shadow-sm">
+                <span className="text-2xl sm:text-3xl font-bold text-[#226192]">0% Azo Dyes</span>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-[#252525]/60 mt-0.5">
                   Child Safe Standard
                 </p>
@@ -181,18 +171,18 @@ function WholesalePage() {
             {wholesaleTiers.map((tier) => (
               <div
                 key={tier.tier}
-                className="border border-[#226192]/20 bg-[#FFFFFF] p-6 shadow-sm"
+                className="rounded-2xl border border-[#226192]/20 bg-[#FFFFFF] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#EF8557] hover:shadow-md"
               >
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#EF8557]">
                   {tier.moq}
                 </span>
-                <h3 className="mt-2 font-['Space_Grotesk'] text-lg font-bold uppercase text-[#226192]">
+                <h3 className="mt-2 text-lg font-bold uppercase text-[#226192]">
                   {tier.tier}
                 </h3>
-                <div className="mt-4 space-y-2 text-xs text-[#252525]/80">
+                <div className="mt-4 space-y-2 text-sm text-[#252525]/85">
                   <p>✦ Mix: {tier.mix}</p>
                   <p>✦ Dispatch: {tier.turnaround}</p>
-                  <p className="pt-2 border-t border-[#226192]/10 text-[11px] text-[#252525]/70">
+                  <p className="pt-2 border-t border-[#226192]/10 text-xs sm:text-sm text-[#252525]/75">
                     {tier.notes}
                   </p>
                 </div>
@@ -211,14 +201,17 @@ function WholesalePage() {
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mt-8">
             {brandsList.map((b) => (
-              <div key={b.id} className="border border-[#226192]/20 bg-[#FFFFFF] p-5">
-                <span className="rounded-none border border-[#EF8557] px-2 py-0.5 text-[9px] font-bold text-[#EF8557] uppercase">
+              <div
+                key={b.id}
+                className="rounded-2xl border border-[#226192]/20 bg-[#FFFFFF] p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#EF8557]"
+              >
+                <span className="rounded-md border border-[#EF8557] px-2 py-0.5 text-[9px] font-bold text-[#EF8557] uppercase">
                   {b.badge}
                 </span>
-                <h4 className="mt-2 font-['Space_Grotesk'] text-base font-bold uppercase text-[#226192]">
+                <h4 className="mt-2 text-base font-bold uppercase text-[#226192]">
                   {b.name}
                 </h4>
-                <p className="mt-1 text-xs text-[#252525]/75 line-clamp-2">{b.positioning}</p>
+                <p className="mt-1.5 text-sm text-[#252525]/80 line-clamp-2">{b.positioning}</p>
               </div>
             ))}
           </div>
@@ -232,16 +225,16 @@ function WholesalePage() {
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#EF8557]">
                   Dedicated B2B Desk
                 </span>
-                <h2 className="mt-2 font-['Space_Grotesk'] text-3xl font-bold uppercase text-[#226192]">
+                <h2 className="mt-2 text-3xl font-bold uppercase text-[#226192]">
                   Submit Your Wholesale Brief
                 </h2>
-                <p className="mt-3 text-xs leading-relaxed text-[#252525]/80">
+                <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#252525]/85">
                   Our commercial team reviews every request and responds with technical line sheets,
                   bulk price matrices, and fabric swatch sets within 24 hours.
                 </p>
               </div>
 
-              <div className="border border-[#226192]/20 bg-[#FFFFFF] p-6 space-y-3 text-xs">
+              <div className="rounded-2xl border border-[#226192]/20 bg-[#FFFFFF] p-6 space-y-3 text-sm shadow-sm">
                 <div className="flex items-center gap-3">
                   <Factory className="size-5 text-[#EF8557] shrink-0" />
                   <span>
@@ -281,13 +274,13 @@ function WholesalePage() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="border border-[#226192] bg-[#FFFFFF] p-6 sm:p-10 shadow-md">
+              <div className="rounded-2xl border border-[#226192] bg-[#FFFFFF] p-6 sm:p-10 shadow-md">
                 {submitted ? (
                   <div className="text-center py-10 space-y-4">
                     <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                       <CheckCircle2 className="size-8" />
                     </div>
-                    <h3 className="font-['Space_Grotesk'] text-2xl font-bold uppercase text-[#226192]">
+                    <h3 className="text-2xl font-bold uppercase text-[#226192]">
                       Enquiry Successfully Received
                     </h3>
                     <p className="text-xs text-[#252525]/80 max-w-md mx-auto">
@@ -297,7 +290,7 @@ function WholesalePage() {
                     </p>
                     <Button
                       onClick={() => setSubmitted(false)}
-                      className="rounded-none bg-[#226192] text-xs font-bold uppercase text-[#FFFFFF]"
+                      className="rounded-lg bg-[#226192] text-xs font-bold uppercase text-[#FFFFFF]"
                     >
                       Submit Another Brief
                     </Button>
@@ -314,7 +307,7 @@ function WholesalePage() {
                           value={companyName}
                           onChange={(e) => setCompanyName(e.target.value)}
                           placeholder="Enter company or business name"
-                          className="h-11 rounded-none border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm text-[#252525] placeholder:text-[#252525]/45 focus:border-[#226192] focus:ring-1 focus:ring-[#226192]"
+                          className="h-11 rounded-lg border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm text-[#252525] placeholder:text-[#252525]/45 focus:border-[#226192] focus:ring-1 focus:ring-[#226192]"
                         />
                       </div>
 
@@ -327,7 +320,7 @@ function WholesalePage() {
                           value={contactPerson}
                           onChange={(e) => setContactPerson(e.target.value)}
                           placeholder="Enter contact person's full name"
-                          className="h-11 rounded-none border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm text-[#252525] placeholder:text-[#252525]/45 focus:border-[#226192] focus:ring-1 focus:ring-[#226192]"
+                          className="h-11 rounded-lg border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm text-[#252525] placeholder:text-[#252525]/45 focus:border-[#226192] focus:ring-1 focus:ring-[#226192]"
                         />
                       </div>
 
@@ -341,7 +334,7 @@ function WholesalePage() {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+91 XXXXX XXXXX"
-                          className="h-11 rounded-none border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm font-mono text-[#252525] placeholder:text-[#252525]/45 focus:border-[#226192] focus:ring-1 focus:ring-[#226192]"
+                          className="h-11 rounded-lg border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm font-mono text-[#252525] placeholder:text-[#252525]/45 focus:border-[#226192] focus:ring-1 focus:ring-[#226192]"
                         />
                       </div>
 
@@ -355,7 +348,7 @@ function WholesalePage() {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="name@company.com"
-                          className="h-11 rounded-none border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm text-[#252525] placeholder:text-[#252525]/45 focus:border-[#226192] focus:ring-1 focus:ring-[#226192]"
+                          className="h-11 rounded-lg border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm text-[#252525] placeholder:text-[#252525]/45 focus:border-[#226192] focus:ring-1 focus:ring-[#226192]"
                         />
                       </div>
 
@@ -368,7 +361,7 @@ function WholesalePage() {
                           value={city}
                           onChange={(e) => setCity(e.target.value)}
                           placeholder="Enter city"
-                          className="h-11 rounded-none border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm text-[#252525] placeholder:text-[#252525]/45 focus:border-[#226192] focus:ring-1 focus:ring-[#226192]"
+                          className="h-11 rounded-lg border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm text-[#252525] placeholder:text-[#252525]/45 focus:border-[#226192] focus:ring-1 focus:ring-[#226192]"
                         />
                       </div>
 
@@ -381,7 +374,7 @@ function WholesalePage() {
                           value={state}
                           onChange={(e) => setState(e.target.value)}
                           placeholder="Enter state"
-                          className="h-11 rounded-none border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm text-[#252525] placeholder:text-[#252525]/45 focus:border-[#226192] focus:ring-1 focus:ring-[#226192]"
+                          className="h-11 rounded-lg border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm text-[#252525] placeholder:text-[#252525]/45 focus:border-[#226192] focus:ring-1 focus:ring-[#226192]"
                         />
                       </div>
 
@@ -392,7 +385,7 @@ function WholesalePage() {
                         <select
                           value={estimatedQuantity}
                           onChange={(e) => setEstimatedQuantity(e.target.value)}
-                          className="w-full h-11 rounded-none border border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm font-medium text-[#252525] focus:border-[#226192] focus:ring-1 focus:ring-[#226192] focus:outline-none cursor-pointer"
+                          className="w-full h-11 rounded-lg border border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm font-medium text-[#252525] focus:border-[#226192] focus:ring-1 focus:ring-[#226192] focus:outline-none cursor-pointer"
                         >
                           <option value="100 – 500 pcs">100 – 500 pcs (Boutique Tier)</option>
                           <option value="500 – 2,500 pcs">500 – 2,500 pcs (Regional MBO)</option>
@@ -410,7 +403,7 @@ function WholesalePage() {
                         <select
                           value={interestedBrand}
                           onChange={(e) => setInterestedBrand(e.target.value)}
-                          className="w-full h-11 rounded-none border border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm font-medium text-[#252525] focus:border-[#226192] focus:ring-1 focus:ring-[#226192] focus:outline-none cursor-pointer"
+                          className="w-full h-11 rounded-lg border border-[#226192]/25 bg-[#FFFFFF] px-3.5 text-sm font-medium text-[#252525] focus:border-[#226192] focus:ring-1 focus:ring-[#226192] focus:outline-none cursor-pointer"
                         >
                           <option value="Kids Korner (Flagship)">
                             Kids Korner (Everyday Flagship)
@@ -436,7 +429,7 @@ function WholesalePage() {
                           value={productCategory}
                           onChange={(e) => setProductCategory(e.target.value)}
                           placeholder="e.g. Boys T-Shirts, Co-Ord Sets, Cotton Nightwear"
-                          className="h-10 rounded-none border-[#226192]/30 text-xs"
+                          className="h-10 rounded-lg border-[#226192]/30 text-xs"
                         />
                       </div>
 
@@ -450,7 +443,7 @@ function WholesalePage() {
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
                           placeholder="Please provide details about your retail outlets, distribution territory, target delivery timelines, or fabric specifications..."
-                          className="rounded-none border-[#226192]/30 text-xs"
+                          className="rounded-lg border-[#226192]/30 text-xs"
                         />
                       </div>
                     </div>
@@ -458,7 +451,7 @@ function WholesalePage() {
                     <Button
                       type="submit"
                       disabled={submitting}
-                      className="w-full h-12 rounded-none border border-[#EF8557] bg-[#EF8557] text-xs font-bold uppercase tracking-wider text-[#FFFFFF] hover:bg-[#EF8557]/90 transition-all cursor-pointer"
+                      className="w-full h-12 rounded-lg border border-[#EF8557] bg-[#EF8557] text-xs font-bold uppercase tracking-wider text-[#FFFFFF] hover:bg-[#EF8557]/90 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
                     >
                       {submitting ? "Transmitting to Factory Desk..." : "Submit Wholesale Brief to Tirupur Factory Desk"}
                     </Button>

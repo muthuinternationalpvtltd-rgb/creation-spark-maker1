@@ -1,7 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { CTASection, ProductCard, Reveal, ScrollMedia, SectionHeading } from "@/components/site";
+import { ArrowRight, Check } from "lucide-react";
+import { CTASection, PageHero, ProductCard, Reveal, SectionHeading } from "@/components/site";
 import { collections, products } from "@/lib/content";
 import { buildSeoHead, buildCollectionPageJsonLd } from "@/lib/seo";
 
@@ -49,65 +48,43 @@ function CollectionDetailPage() {
 
   return (
     <div className="collection-detail-page bg-[#EAE6DE] text-[#252525]">
-      {/* Hero */}
-      <section className="collection-detail-page__hero relative min-h-[60vh] overflow-hidden border-b border-[#226192]/20 bg-[#EAE6DE] pt-28 sm:pt-36 pb-16">
-        <div className="page-shell">
-          <Link
-            to="/collections"
-            className="mb-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#226192] transition-colors hover:text-[#EF8557]"
-          >
-            <ArrowLeft className="size-4" /> All Collections
-          </Link>
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#EF8557]">
-                {collection.season}
-              </span>
-              <h1 className="font-['Space_Grotesk'] mt-2 text-4xl font-extrabold uppercase tracking-tight text-[#226192] sm:text-6xl lg:text-7xl">
-                {collection.name}
-              </h1>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#252525]/85 sm:text-lg">
-                {collection.description}
-              </p>
-            </div>
-            <div className="lg:col-span-5">
-              <div className="relative">
-                <div className="absolute -inset-2 bg-[#226192] translate-x-2.5 translate-y-2.5" />
-                <div className="relative aspect-[16/10] overflow-hidden border border-[#226192] bg-[#FFFFFF]">
-                  <img
-                    src={collection.image}
-                    width={1200}
-                    height={800}
-                    className="size-full object-cover"
-                    alt={collection.name}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={collection.season}
+        title={collection.name}
+        text={collection.description}
+        image={collection.image}
+        imageAlt={collection.name}
+        backLink={{ to: "/collections", label: "All Collections" }}
+        primaryAction={{ label: "Get Manufacturing Quote", to: "/request-quote" }}
+        secondaryAction={{ label: "Browse Full Catalogue", to: "/products" }}
+      />
 
       {/* Collection Focus & Highlights */}
       <section className="bg-[#EAE6DE] py-16 sm:py-24">
         <div className="page-shell">
-          <div className="border border-[#226192]/20 bg-[#FFFFFF] p-8 shadow-sm sm:p-12">
+          <div className="rounded-2xl border border-[#226192]/20 bg-[#FFFFFF] p-8 shadow-sm sm:p-12">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
                 <p className="label-track mb-3 text-[#EF8557]">Collection Overview</p>
-                <h2 className="font-['Space_Grotesk'] text-2xl font-bold uppercase tracking-tight text-[#226192] sm:text-3xl">
+                <h2 className="text-2xl font-bold uppercase tracking-tight text-[#226192] sm:text-3xl">
                   Collection Highlights
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-[#252525]/85">
+                <p className="mt-4 text-base leading-relaxed text-[#252525]/85">
                   {collection.highlight}
                 </p>
-                <div className="mt-6">
+                <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     to="/request-quote"
-                    className="inline-flex items-center gap-2 border border-[#226192] bg-[#226192] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#EF8557] hover:border-[#EF8557]"
+                    className="rounded-lg inline-flex items-center gap-2 border border-[#226192] bg-[#226192] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-all duration-300 hover:bg-[#EF8557] hover:border-[#EF8557]"
                   >
-                    <span>Enquire for this Range</span>
+                    <span>Get Quote for This Range</span>
                     <ArrowRight className="size-3.5" />
+                  </Link>
+                  <Link
+                    to="/contact"
+                    className="rounded-lg inline-flex items-center gap-2 border border-[#226192]/30 bg-[#FFFFFF] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#226192] transition-all duration-300 hover:border-[#EF8557] hover:text-[#EF8557]"
+                  >
+                    <span>Contact Our Team</span>
                   </Link>
                 </div>
               </div>
@@ -116,7 +93,7 @@ function CollectionDetailPage() {
                   In This Collection:
                 </p>
                 {collection.details.map((d) => (
-                  <div key={d} className="flex items-start gap-2.5 text-xs text-[#252525]/80">
+                  <div key={d} className="flex items-start gap-2.5 text-sm text-[#252525]/85">
                     <Check className="mt-0.5 size-4 shrink-0 text-[#EF8557]" />
                     <span>{d}</span>
                   </div>
@@ -145,13 +122,13 @@ function CollectionDetailPage() {
               ))}
             </div>
           ) : (
-            <div className="border border-[#226192]/20 bg-[#FFFFFF] p-12 text-center text-[#252525]/80">
+            <div className="rounded-2xl border border-[#226192]/20 bg-[#FFFFFF] p-12 text-center text-[#252525]/80 shadow-sm">
               <p className="text-sm">
                 Additional styles for {collection.name} are currently in development.
               </p>
               <Link
                 to="/products"
-                className="mt-6 inline-flex border border-[#226192] bg-[#226192] px-6 py-2.5 text-xs font-bold uppercase text-[#FFFFFF] hover:bg-[#EF8557]"
+                className="mt-6 rounded-lg inline-flex border border-[#226192] bg-[#226192] px-6 py-2.5 text-xs font-bold uppercase text-[#FFFFFF] hover:bg-[#EF8557] transition-all duration-300"
               >
                 Browse All Products
               </Link>

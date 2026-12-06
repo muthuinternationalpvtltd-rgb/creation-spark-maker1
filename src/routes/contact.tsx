@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Mail, Phone, MapPin, ArrowRight, Send, BriefcaseBusiness, ExternalLink, Clock } from "lucide-react";
-import { InquiryForm, Reveal } from "@/components/site";
+import { InquiryForm, PageHero, Reveal } from "@/components/site";
 import {
   COMPANY_ADDRESS_CITY,
   COMPANY_ADDRESS_LINE1,
@@ -10,6 +10,7 @@ import {
   COMPANY_PRIMARY_MOBILE,
   COMPANY_SECONDARY_EMAIL,
   COMPANY_SECONDARY_MOBILE,
+  images,
 } from "@/lib/content";
 import { buildSeoHead } from "@/lib/seo";
 
@@ -36,36 +37,16 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   return (
     <div className="bg-[#EAE6DE] text-[#252525]">
-      <section
-        className="relative isolate overflow-hidden border-b border-[#226192]/15 bg-[#EAE6DE] pt-36 pb-28 sm:pt-40 sm:pb-32"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(34,97,146,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(34,97,146,0.055) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-        }}
-      >
-        <div className="page-shell hero-copy">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#226192]/20 bg-[#FFFFFF]/70 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#226192]">
-            <span className="size-2 rounded-full bg-[#EF8557]" />
-            Connect With Us
-          </div>
-          <h1 className="mt-7 max-w-[13ch] text-[clamp(3rem,7vw,4.25rem)] leading-[0.98] tracking-[-0.035em] text-[#252525]">
-            Get in Touch with Muthu International.
-          </h1>
-          <p className="mt-7 max-w-[48rem] text-lg leading-[1.65] text-[#252525]/80 sm:text-[21px]">
-            Whether you are exploring our kidswear collections, enquiring about a product or looking
-            for wholesale and manufacturing opportunities, our team is here to help you with clear
-            information and personal assistance.
-          </p>
-          <a
-            href="#enquiry"
-            className="group mt-9 inline-flex h-14 items-center gap-4 bg-[#226192] px-7 text-xs font-bold uppercase tracking-[0.16em] text-[#FFFFFF] transition-all duration-300 hover:bg-[#EF8557]"
-          >
-            Send an enquiry
-            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </a>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Connect With Us"
+        title="Get in Touch with"
+        accentTitle="Muthu International."
+        text="Whether you are exploring our kidswear collections, enquiring about product specifications, or seeking wholesale and OEM manufacturing opportunities, our Tirupur team is ready to assist."
+        image={images.pageContact}
+        imageAlt="Muthu International Tirupur corporate office and manufacturing desk"
+        primaryAction={{ label: "Send an Enquiry", href: "#enquiry" }}
+        secondaryAction={{ label: "Request Manufacturing Quote", to: "/request-quote" }}
+      />
 
       <section className="py-20 sm:py-24">
         <div className="page-shell">
@@ -166,7 +147,7 @@ function ContactPage() {
                 href={GOOGLE_MAPS_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 border border-[#226192] bg-[#226192] px-5 text-xs font-bold uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:border-[#EF8557] hover:bg-[#EF8557] self-start sm:self-auto"
+                className="rounded-lg inline-flex h-11 items-center gap-2 border border-[#226192] bg-[#226192] px-5 text-xs font-bold uppercase tracking-[0.14em] text-[#FFFFFF] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#EF8557] hover:bg-[#EF8557] self-start sm:self-auto"
               >
                 <MapPin className="size-4" />
                 Open in Google Maps
@@ -175,7 +156,7 @@ function ContactPage() {
             </div>
           </Reveal>
 
-          <div className="grid border border-[#226192]/20 lg:grid-cols-12">
+          <div className="grid overflow-hidden rounded-2xl border border-[#226192]/20 lg:grid-cols-12 shadow-sm">
             <div className="lg:col-span-4 flex flex-col justify-between bg-[#F7F4EE] p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#226192]/20">
               <div className="space-y-6">
                 <div>
@@ -195,10 +176,10 @@ function ContactPage() {
                     <Clock className="size-4 text-[#EF8557]" />
                     <span>Visiting Hours</span>
                   </div>
-                  <p className="mt-2 text-sm text-[#252525]/80">
+                  <p className="mt-2 text-base text-[#252525]/85">
                     Monday – Saturday: 9:30 AM – 6:30 PM IST
                   </p>
-                  <p className="mt-1 text-xs text-[#252525]/60">
+                  <p className="mt-1 text-sm text-[#252525]/70">
                     Appointments recommended for factory tours and sample reviews.
                   </p>
                 </div>
@@ -240,19 +221,19 @@ function ContactPage() {
                 <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#EF8557]">
                   Send An Enquiry
                 </span>
-                <h2 className="mt-3 font-['Space_Grotesk'] text-3xl font-extrabold uppercase tracking-tight text-[#226192] sm:text-4xl">
+                <h2 className="mt-3 text-3xl font-bold uppercase tracking-tight text-[#226192] sm:text-4xl">
                   Connect with our team.
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-[#252525]/80">
+                <p className="mt-4 text-base leading-relaxed text-[#252525]/85">
                   Please complete the form. For formal pricing quotes, yarn requirements, or
                   timeline estimates, please indicate your product silhouette and projected volumes.
                 </p>
 
-                <div className="mt-8 border-l-4 border-[#EF8557] bg-white p-5 shadow-sm">
+                <div className="mt-8 rounded-r-xl border-l-4 border-[#EF8557] bg-white p-5 shadow-sm">
                   <p className="text-xs font-bold uppercase tracking-wider text-[#226192]">
                     Our focus
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#252525]/80">
+                  <p className="mt-2 text-base leading-relaxed text-[#252525]/85">
                     Kidswear manufacturing, fresh designs and quality-focused customer partnerships.
                   </p>
                 </div>
@@ -261,13 +242,13 @@ function ContactPage() {
 
             {/* Right form */}
             <div className="lg:col-span-8">
-              <div className="border border-[#226192]/10 bg-white p-8 shadow-sm sm:p-12">
+              <div className="rounded-2xl border border-[#226192]/15 bg-white p-8 shadow-sm sm:p-12">
                 <div className="flex items-center gap-3 border-b border-[#226192]/10 pb-6">
-                  <div className="flex size-10 items-center justify-center bg-[#EF8557] text-white">
+                  <div className="flex size-10 items-center justify-center rounded-xl bg-[#EF8557] text-white">
                     <Send className="size-4" />
                   </div>
                   <div>
-                    <h3 className="font-['Space_Grotesk'] text-xl font-bold uppercase tracking-tight text-[#226192]">
+                    <h3 className="text-xl font-bold uppercase tracking-tight text-[#226192]">
                       Business Enquiry Form
                     </h3>
                     <p className="text-xs text-[#252525]/60">
